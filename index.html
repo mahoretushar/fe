@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Feature Engineering (ML)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* One fixed gruvbox dark hard look. Header band, sticky tabs, one column of content (max 60rem). */
+:root{
+  --bg:#1d2021; --panel:#282828; --raise:#32302f; --line:#3c3836; --line2:#504945;
+  --ink:#ebdbb2; --soft:#d5c4a1; --muted:#a89984;
+  --accent:#8ec07c; --accent-ink:#1d2021; --warm:#fe8019; --now:#fabd2f; --ok:#b8bb26; --link:#83a598;
+  --sans:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link)}
+code{font:0.88em var(--mono);background:var(--raise);border:1px solid var(--line);border-radius:4px;padding:0.05em 0.35em;color:var(--now);overflow-wrap:anywhere}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+.muted{color:var(--muted)}
+.eyebrow,.sub,.un{font:600 0.72rem var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:1.6rem 1.1rem;display:grid;gap:0.35rem}
+.codes{display:flex;flex-wrap:wrap;gap:0.4rem 0.9rem;font:500 0.78rem var(--mono);color:var(--muted)}
+.codes b{color:var(--accent);font-weight:600}
+h1{font:700 clamp(1.6rem,4.5vw,2.3rem) var(--sans);letter-spacing:-0.01em}
+h1 .prompt{color:var(--accent);font-family:var(--mono);font-weight:700;margin-right:0.4rem}
+.who{color:var(--soft);font-size:0.95rem}
+
+/* tabs */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font:600 0.9rem var(--sans);padding:0.85rem 0.85rem 0.75rem;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
+nav a:focus-visible,.btn:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+
+main .wrap{padding-block:1.5rem 3rem}
+.view{display:grid;gap:1.25rem}
+.view[hidden]{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.25rem}
+.panel>h2,.sec-h{font:700 1.15rem var(--sans);margin-bottom:0.75rem}
+
+/* this week */
+.wk{border-color:var(--line2)}
+.wk-head{display:grid;gap:0.4rem;margin-bottom:1rem}
+.wk-head h2{font:700 clamp(1.3rem,3.6vw,1.7rem) var(--sans);display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem}
+.lead{margin:0;color:var(--soft);max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0.75rem}
+.steps li{display:flex;gap:0.75rem;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:0.9rem;min-width:0}
+.steps li>div{min-width:0}
+.steps b{font-size:1rem}
+.steps p{margin:0.15rem 0 0.6rem;color:var(--soft);font-size:0.92rem}
+.sn{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font:700 0.85rem var(--mono);background:var(--bg);color:var(--accent);border:1px solid var(--line2)}
+
+/* semester strip */
+.strip{display:flex;align-items:center;overflow-x:auto;padding:0.3rem 0.1rem 0.5rem}
+.node{position:relative;flex:1 0 auto;display:flex;align-items:center;text-decoration:none}
+.node::before{content:"";flex:1;height:2px;background:var(--line2);min-width:0.6rem}
+.node:first-child::before{display:none}
+.node span{font:700 0.78rem var(--mono);padding:0.35rem 0.5rem;border-radius:6px;border:1px solid var(--line2);color:var(--muted);background:var(--bg)}
+.node.open span{color:var(--accent);border-color:var(--accent)}
+.node.open::before,.node.now::before{background:var(--accent)}
+.node.now span{background:var(--now);border-color:var(--now);color:var(--accent-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:0.4rem 1rem;font-size:0.82rem;color:var(--muted);margin-top:0.4rem}
+.legend i{display:inline-block;width:0.7rem;height:0.7rem;border-radius:3px;margin-right:0.35rem;vertical-align:-0.05rem;border:1px solid var(--line2)}
+.legend .l-now{background:var(--now);border-color:var(--now)} .legend .l-open{border-color:var(--accent)}
+
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0.75rem}
+.q{display:grid;align-content:start;gap:0.2rem;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0.95rem 1rem}
+.q:hover{border-color:var(--accent)}
+.q b{font-size:0.98rem} .q span{color:var(--muted);font-size:0.86rem}
+.q .k{font:600 0.7rem var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:0.5rem}
+.btn{display:inline-flex;align-items:center;gap:0.45rem;text-decoration:none;font:600 0.86rem var(--sans);padding:0.5rem 0.8rem;border-radius:7px;border:1px solid var(--line2);color:var(--ink);background:var(--raise)}
+.btn:hover{border-color:var(--soft)}
+.btn::before{font:700 0.72rem var(--mono);color:var(--muted)}
+.btn.pdf::before{content:"PDF";color:var(--warm)}
+.btn.video::before{content:"\25B6";color:var(--now);font-size:0.7rem}
+.btn.lab{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.lab::before{content:"\2197";color:var(--accent-ink)}
+.btn.main{border-color:var(--line2);background:var(--bg)}
+.btn.ghost{color:var(--muted);border-style:dashed;background:transparent}
+
+/* lab */
+.labcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem}
+.labcta p{margin:0;color:var(--soft);max-width:44ch}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.ins{border-top:1px solid var(--line)}
+.ins:first-of-type{border-top:0}
+.ins>summary{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;font-weight:600}
+.ins>summary::after,.prac>summary::after{content:"+";font:700 1rem var(--mono);color:var(--muted)}
+.ins[open]>summary::after,.prac[open]>summary::after{content:"\2212"}
+.ins>div{padding-bottom:0.75rem;color:var(--soft)}
+.ins ol,.ins ul{padding-left:1.3rem;margin:0}
+.ins li{margin:0.35rem 0}
+.tw{overflow-x:auto;margin:0.5rem 0}
+table{border-collapse:collapse;width:100%;font-size:0.9rem}
+th,td{text-align:left;vertical-align:top;padding:0.5rem 0.6rem;border-bottom:1px solid var(--line)}
+th{font:600 0.75rem var(--mono);letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)}
+
+.pracs{display:grid;gap:0.5rem}
+.prac{background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.prac.now{border-color:var(--now)}
+.ph{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0.4rem 0.75rem;padding:0.8rem 1rem}
+.prac.locked .ph{grid-template-columns:auto 1fr auto auto}
+.pid{font:700 0.8rem var(--mono);color:var(--accent);background:var(--bg);border:1px solid var(--line2);border-radius:5px;padding:0.15rem 0.4rem}
+.pid.big{font-size:1rem}
+.pt{font-weight:600;min-width:0}
+.pw{font-size:0.82rem;color:var(--muted);white-space:nowrap}
+.pill{font:600 0.7rem var(--mono);letter-spacing:0.04em;padding:0.2rem 0.5rem;border-radius:99px;white-space:nowrap}
+.pill.now{background:var(--now);color:var(--accent-ink)}
+.pill.open{color:var(--accent);border:1px solid var(--accent)}
+.pill.locked{color:var(--muted);border:1px solid var(--line2)}
+.prac.locked{background:transparent;border-style:dashed}
+.prac.locked .pt,.prac.locked .pid{color:var(--muted)}
+.prac>summary.ph{grid-template-columns:auto 1fr auto auto auto}
+.pb{padding:0 1rem 1rem;display:grid;gap:0.75rem;color:var(--soft)}
+.pb p{margin:0}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:0.3rem 1rem;margin:0}
+.facts dt{font:600 0.72rem var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);padding-top:0.2rem}
+.facts dd{margin:0;color:var(--ink)}
+.vid{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* theory */
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:0.9rem}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem;display:flex;flex-direction:column;gap:0.6rem;min-width:0}
+.unit h3{font:700 1.08rem var(--sans)}
+.unit .un{color:var(--accent)}
+.unit.soon{border-style:dashed;background:transparent}
+.unit.soon .un,.unit.soon h3{color:var(--muted)}
+.topics{margin:0;padding-left:1.1rem;color:var(--soft);font-size:0.92rem}
+.topics li{margin:0.15rem 0}
+.unit .sub{margin-top:0.3rem}
+.unit .btns .btn{font-size:0.8rem;padding:0.4rem 0.65rem}
+
+/* course, notices */
+.cs h3{font:700 1.05rem var(--sans);margin-bottom:0.4rem}
+.cs p{margin:0.4rem 0;color:var(--soft);max-width:68ch}
+.cs strong{color:var(--ink)}
+.note{border-left:3px solid var(--warm);padding:0.2rem 0 0.2rem 0.9rem}
+.note time{font:600 0.78rem var(--mono);color:var(--warm)}
+.note p{margin:0.3rem 0;color:var(--soft)}
+.notes{display:grid;gap:1.1rem}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:0.82rem}
+footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem}
+
+@media (max-width:560px){
+  .ph,.prac>summary.ph,.prac.locked .ph{grid-template-columns:auto 1fr auto}
+  .pw{display:none}
+  .facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!--/HEAD-->
+</head>
+<body>
+<!--BODY-->
+<header><div class="wrap">
+  <div class="codes"><span><b>25UAIL401</b> theory</span><span><b>25UAIP401</b> lab</span><span>AY 2026-27</span></div>
+  <h1><span class="prompt">&gt;</span>Feature Engineering (ML)</h1>
+  <div class="who">S.Y. B.Tech Artificial Intelligence and Data Science, Semester IV &middot; Prof. Tushar R. Mahore</div>
+</div></header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#home" data-v="home">Home</a>
+  <a href="#lab" data-v="lab">Lab</a>
+  <a href="#theory" data-v="theory">Theory</a>
+  <a href="#course" data-v="course">Course</a>
+  <a href="#notices" data-v="notices">Notices</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<section class="view" id="v-home">
+  <div class="panel wk"><span class="eyebrow" style="display:block;margin-bottom:0.5rem;color:var(--now)">This week</span>
+<div class="wk-head"><span class="eyebrow">Week 1 &middot; 14 Dec to 19 Dec</span>
+<h2><span class="pid big">P00</span> Welcome to ZipEats</h2><p class="lead">Set up the lab environment, meet the ZipEats dataset and the judge, and record the first score.</p></div>
+<ol class="steps">
+<li><span class="sn">1</span><div><b>Watch</b><p>the practical video before the lab.</p><div class="btns"><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener">Watch the video</a></div></div></li>
+<li><span class="sn">2</span><div><b>Print</b><p>the manual pages and read them.</p><div class="btns"><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener">P00 chapter</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Front part</a></div></div></li>
+<li><span class="sn">3</span><div><b>Bring</b><p>the printed pages and your journal.</p></div></li>
+<li><span class="sn">4</span><div><b>Submit</b><p><code>my_features.py</code> on the lab page before you leave, with the session code on the board.</p>
+<div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a></div></div></li>
+</ol></div>
+  <div class="panel">
+    <h2>Lab practicals this semester</h2>
+    <div class="strip"><a class="node now" href="#p00" data-go="lab" title="Welcome to ZipEats: This week"><span>P00</span></a><a class="node locked" href="#p01" data-go="lab" title="Exploratory Data Analysis: Opens week 2"><span>P01</span></a><a class="node locked" href="#p02" data-go="lab" title="Missing Values and Outliers: Opens week 3"><span>P02</span></a><a class="node locked" href="#p03" data-go="lab" title="Encoding Categorical Data: Opens week 4"><span>P03</span></a><a class="node locked" href="#p04" data-go="lab" title="Scaling and Transforming Features: Opens week 5"><span>P04</span></a><a class="node locked" href="#p05" data-go="lab" title="Building New Features and Interactions: Opens week 6"><span>P05</span></a><a class="node locked" href="#p06" data-go="lab" title="Features from Text: Opens week 7"><span>P06</span></a><a class="node locked" href="#p07" data-go="lab" title="Features from Time: Lags and Rolling Windows: Opens week 8"><span>P07</span></a><a class="node locked" href="#p08" data-go="lab" title="Feature Selection: Filter and Wrapper Methods: Opens week 9"><span>P08</span></a><a class="node locked" href="#p09" data-go="lab" title="Feature Selection: Embedded Methods: Opens week 10"><span>P09</span></a><a class="node locked" href="#p10" data-go="lab" title="Capstone: Will This Customer Leave?: Opens week 11"><span>P10</span></a></div>
+    <div class="legend"><span><i class="l-now"></i>This week</span><span><i class="l-open"></i>Open</span><span><i></i>Opens later</span></div>
+  </div>
+  <div class="quick">
+    <a class="q" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener"><span class="k">Lab</span><b>ZipEats lab page</b><span>Download your kit, submit my_features.py</span></a>
+    <a class="q" href="#lab" data-v="lab"><span class="k">Lab</span><b>Lab instructions</b><span>Setup, every-week steps, rules, help</span></a>
+    <a class="q" href="#theory" data-v="theory"><span class="k">Theory</span><b>Notes and assignments</b><span>Units 1 to 5</span></a>
+    <a class="q" href="#course" data-v="course"><span class="k">Course</span><b>Outcomes and evaluation</b><span>Schedule, marks, AI rules</span></a>
+  </div>
+  <div class="panel"><h2>Latest notice</h2><article class="note"><time>14 Dec 2026</time><p>Welcome to Feature Engineering. Bookmark this page: everything for the theory and the lab is here.</p>
+<p>For the first practical (P00), watch the P00 video, print the front part of the lab manual and the P00 chapter, and bring them with your journal.</p>
+</article><p style="margin:0.8rem 0 0"><a href="#notices" data-v="notices">All notices</a></p></div>
+</section>
+
+<section class="view" id="v-lab" hidden>
+  <div class="panel labcta"><div><h2 class="sec-h" style="margin-bottom:0.3rem">ZipEats lab page</h2>
+    <p>Download your kit on the Download tab. Submit <code>my_features.py</code> on the Submit tab with the session code on the board.</p></div>
+    <div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Lab manual front part</a></div></div>
+  <div class="panel"><h2>Lab instructions</h2><details class="ins" open><summary>Before every practical</summary><div><ol type="1">
+<li>Watch that practical's video (Lab tab).</li>
+<li>Print that practical's manual chapter and read it before you come.</li>
+<li>Bring the printed chapter and your journal to every practical. Print the front part of the manual once, in week 1, and keep it in your file.</li>
+</ol>
+</div></details><details class="ins"><summary>First practical only (P00)</summary><div><ol type="1">
+<li>Open the ZipEats lab page, go to the <strong>Download</strong> tab, enter your roll number and press <strong>Show my files</strong>. Download your own P00 kit (it carries your roll number) and <code>zipeats_data.zip</code>.</li>
+<li>Create your lab folder: <code>mkdir -p ~/fe_lab &amp;&amp; cd ~/fe_lab</code></li>
+<li>Unzip both files into this folder.</li>
+<li>Run <code>bash setup.sh</code> once. It takes about 5 minutes. Do not close the terminal while it runs.</li>
+</ol>
+</div></details><details class="ins"><summary>Every practical</summary><div><ol type="1">
+<li>Download that week's kit from the lab page and unzip it into your lab folder: <code>cd ~/fe_lab &amp;&amp; unzip ~/Downloads/PXX_kit.zip</code>. When it asks <code>replace judge.py?</code>, type <strong>A</strong>. Unzip each kit only once.</li>
+<li>Start JupyterLab: <code>cd ~/fe_lab &amp;&amp; source .venv/bin/activate &amp;&amp; jupyter lab</code></li>
+<li>Open the week's notebook. If asked for a kernel, choose <strong>ZipEats (Python 3)</strong>. Open <code>my_features.py</code> in a second tab.</li>
+<li>Run the cells in order from the top. Complete every <strong>YOUR TURN</strong> cell.</li>
+<li>Write the experiment table and the answers to the personal dataset tasks in your journal during the lab, not later.</li>
+<li>Copy your best function into <code>my_features.py</code> and name it <code>make_features</code>. The file must also contain the imports, the column lists and any helper functions it uses, because the judge cannot see the notebook. Save with <strong>Ctrl+S</strong> and run the last cell of the notebook (the judge).</li>
+<li>Submit before you leave: lab page, <strong>Submit</strong> tab, your roll number, the session code written on the board, the practical number. Drop <code>my_features.py</code> in the box, press <strong>Submit</strong> and wait for the green receipt.</li>
+<li>You may submit again during the session; the new file replaces the old one. Submissions close when the session ends.</li>
+<li>The class leaderboard (roll numbers only) is shown at the start of the next practical.</li>
+</ol>
+</div></details><details class="ins"><summary>Rules</summary><div><ol type="1">
+<li>Never delete <code>my_features.py</code> or <code>score_history.json</code>. They hold your whole semester's work.</li>
+<li>Work only in your own folder and on your own file. Your personal dataset (<code>my_variant.csv</code>) is different from everyone else's.</li>
+<li>In the viva you will be asked about your own numbers and asked to change one line of <code>my_features.py</code> and explain the new score. A file you cannot explain earns no marks.</li>
+<li>AI tools may be used as a tutor, to explain an error or a function. Do not submit code you cannot explain.</li>
+<li>A score above 0.93 shows a red warning. It almost always means a feature uses information not known when the order is placed. Remove it.</li>
+<li>Log out at the end, keep the lab clean and report any PC or software problem to the lab assistant.</li>
+</ol>
+</div></details><details class="ins"><summary>If something goes wrong</summary><div><div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'judge'</code></td>
+<td>Kernel menu: choose <strong>ZipEats (Python 3)</strong>. Start JupyterLab from <code>~/fe_lab</code></td>
+</tr>
+<tr>
+<td>The judge gives an error on your file</td>
+<td>Check that <code>my_features.py</code> has the imports, the column lists and a function named <code>make_features</code>, then save it again</td>
+</tr>
+<tr>
+<td>"Roll number N is not on the class list"</td>
+<td>Check your roll number</td>
+</tr>
+<tr>
+<td>"Submissions for this session are closed"</td>
+<td>Tell the teacher at once, before leaving the lab</td>
+</tr>
+<tr>
+<td>No green receipt after Submit</td>
+<td>Submit again; you are not done until you see the receipt</td>
+</tr>
+</tbody>
+</table></div>
+</div></details></div>
+  <h2 class="sec-h" style="margin:0.4rem 0 -0.4rem">Practicals</h2>
+  <div class="pracs"><details class="prac now" id="p00" open><summary class="ph"><span class="pid">P00</span><span class="pt">Welcome to ZipEats</span><span class="pw">Week 1</span><span class="pill now">This week</span></summary><div class="pb"><dl class="facts"><dt>Aim</dt><dd>Set up the lab environment, meet the ZipEats dataset and the judge, and record the first score.</dd><dt>You take home</dt><dd>Working setup, first score, your personal dataset.</dd></dl><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/VrsJhyxIF7U" title="Practical video" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="btns"><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener">Watch the video</a><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener">Manual chapter (print it)</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Manual front part (print once)</a><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Lab page: kit and submit</a></div></div></details><div class="prac locked" id="p01"><div class="ph"><span class="pid">P01</span><span class="pt">Exploratory Data Analysis</span><span class="pw">Week 2</span><span class="pill locked">Opens week 2</span></div></div><div class="prac locked" id="p02"><div class="ph"><span class="pid">P02</span><span class="pt">Missing Values and Outliers</span><span class="pw">Week 3</span><span class="pill locked">Opens week 3</span></div></div><div class="prac locked" id="p03"><div class="ph"><span class="pid">P03</span><span class="pt">Encoding Categorical Data</span><span class="pw">Week 4</span><span class="pill locked">Opens week 4</span></div></div><div class="prac locked" id="p04"><div class="ph"><span class="pid">P04</span><span class="pt">Scaling and Transforming Features</span><span class="pw">Week 5</span><span class="pill locked">Opens week 5</span></div></div><div class="prac locked" id="p05"><div class="ph"><span class="pid">P05</span><span class="pt">Building New Features and Interactions</span><span class="pw">Week 6</span><span class="pill locked">Opens week 6</span></div></div><div class="prac locked" id="p06"><div class="ph"><span class="pid">P06</span><span class="pt">Features from Text</span><span class="pw">Week 7</span><span class="pill locked">Opens week 7</span></div></div><div class="prac locked" id="p07"><div class="ph"><span class="pid">P07</span><span class="pt">Features from Time: Lags and Rolling Windows</span><span class="pw">Week 8</span><span class="pill locked">Opens week 8</span></div></div><div class="prac locked" id="p08"><div class="ph"><span class="pid">P08</span><span class="pt">Feature Selection: Filter and Wrapper Methods</span><span class="pw">Week 9</span><span class="pill locked">Opens week 9</span></div></div><div class="prac locked" id="p09"><div class="ph"><span class="pid">P09</span><span class="pt">Feature Selection: Embedded Methods</span><span class="pw">Week 10</span><span class="pill locked">Opens week 10</span></div></div><div class="prac locked" id="p10"><div class="ph"><span class="pid">P10</span><span class="pt">Capstone: Will This Customer Leave?</span><span class="pw">Weeks 11 and 12</span><span class="pill locked">Opens week 11</span></div></div></div>
+</section>
+
+<section class="view" id="v-theory" hidden>
+  <h2 class="sec-h" style="margin-bottom:-0.4rem">Theory units</h2>
+  <div class="units"><section class="unit"><div class="un">Unit 1</div><h3>Introduction to Feature Engineering</h3><ul class="topics"><li>Features and the machine learning pipeline</li><li>Mean, median, variance and standard deviation step by step</li><li>The bias-variance tradeoff</li><li>Feature relevance and correlation</li><li>Error metrics (MAE, RMSE, R²)</li><li>Exploratory data analysis with pandas</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_01_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_01_Introduction_Feature_Engineering.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_1.1_Theory.pdf" target="_blank" rel="noopener">Assignment 1.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.2_Numericals_Bias_Variance_Error_Metrics.pdf" target="_blank" rel="noopener">Assignment 1.2 Numericals</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.3_Numericals_EDA_Statistics_Feature_Relevance.pdf" target="_blank" rel="noopener">Assignment 1.3 Numericals</a></div></section><section class="unit"><div class="un">Unit 2</div><h3>Data Preprocessing</h3><ul class="topics"><li>Missing data: MCAR, MAR, MNAR</li><li>Deletion, mean, median, KNN and group-wise imputation</li><li>Outliers: z-score, IQR and Isolation Forest</li><li>Categorical encoding: label, one-hot, frequency and target</li><li>A complete preprocessing pipeline and leakage</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_02_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_02_Classroom_Slides.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_2.1_Theory.pdf" target="_blank" rel="noopener">Assignment 2.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.2_Numericals_Missing_Data.pdf" target="_blank" rel="noopener">Assignment 2.2 Missing data</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.3_Numericals_Outliers.pdf" target="_blank" rel="noopener">Assignment 2.3 Outliers</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.4_Numericals_Categorical_Encoding.pdf" target="_blank" rel="noopener">Assignment 2.4 Encoding</a></div></section><section class="unit"><div class="un">Unit 3</div><h3>Feature Transformation</h3><ul class="topics"><li>Min-max, standard and robust scaling</li><li>Log, square root, Box-Cox and Yeo-Johnson transforms</li><li>Equal-width, equal-frequency and custom binning</li><li>Interaction terms and polynomial features</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_03_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_03_Classroom_Slides.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_3.1_Theory.pdf" target="_blank" rel="noopener">Assignment 3.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.2_Numericals_Scaling.pdf" target="_blank" rel="noopener">Assignment 3.2 Scaling</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.3_Numericals_Transforms_Binning.pdf" target="_blank" rel="noopener">Assignment 3.3 Transforms and binning</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.4_Numericals_Interaction_Polynomial.pdf" target="_blank" rel="noopener">Assignment 3.4 Interactions</a></div></section><section class="unit soon"><div class="un">Unit 4</div><h3>Feature Construction</h3><p class="muted">Material will appear here when the unit starts.</p></section><section class="unit soon"><div class="un">Unit 5</div><h3>Feature Selection</h3><p class="muted">Material will appear here when the unit starts.</p></section></div>
+</section>
+
+<section class="view" id="v-course" hidden>
+  <div class="panel" style="display:grid;gap:1.4rem"><section class="cs"><h3>What this course is about</h3><p>Every machine learning model is only as good as the information it is given. Feature engineering is the work of turning raw data into that information: cleaning it, encoding it, transforming it, building new columns from it and choosing the best ones. In the theory course you learn each method and practise the calculations by hand. In the lab you apply the same methods to one realistic dataset all semester.</p>
+</section><section class="cs"><h3>The ZipEats lab</h3><p><strong>ZipEats</strong> is a food-delivery company in Pune (fictional, with synthetic data made for this course). About one order in three arrives late. A fixed prediction model, the <strong>judge</strong>, tries to predict which orders will be late. You never change the judge. You give it better features, and your score (ROC-AUC, from 0.5 for guessing to 1.0 for perfect) shows how much your features helped. Every student also gets a <strong>personal dataset</strong> generated only for their roll number; the viva uses it.</p>
+</section><section class="cs"><h3>Course outcomes</h3><div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>CO</th>
+<th>After this course you can</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO1</td>
+<td>Perform exploratory data analysis on structured datasets using Python libraries</td>
+</tr>
+<tr>
+<td>CO2</td>
+<td>Clean data, encode categories and apply mathematical transformations to prepare data</td>
+</tr>
+<tr>
+<td>CO3</td>
+<td>Construct new features from text and time-series data</td>
+</tr>
+<tr>
+<td>CO4</td>
+<td>Evaluate and compare feature selection techniques to improve models</td>
+</tr>
+<tr>
+<td>CO5</td>
+<td>Design and run an automated, end-to-end feature engineering pipeline</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="cs"><h3>Lab schedule</h3><div class="tw"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Practical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>P00 Welcome to ZipEats</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P01 Exploratory Data Analysis</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P02 Missing Values and Outliers</td>
+</tr>
+<tr>
+<td>4</td>
+<td>P03 Encoding Categorical Data</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P04 Scaling and Transforming Features</td>
+</tr>
+<tr>
+<td>6</td>
+<td>P05 New Features and Interactions</td>
+</tr>
+<tr>
+<td>7</td>
+<td>P06 Features from Text</td>
+</tr>
+<tr>
+<td>8</td>
+<td>P07 Features from Time</td>
+</tr>
+<tr>
+<td>9</td>
+<td>P08 Filter and Wrapper Selection</td>
+</tr>
+<tr>
+<td>10</td>
+<td>P09 Embedded Selection</td>
+</tr>
+<tr>
+<td>11 and 12</td>
+<td>P10 Capstone: customer churn</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Practice for the practical examination</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="cs"><h3>How the lab is evaluated</h3><p>The lab (25UAIP401) has an external practical examination of 25 marks, conducted by the internal and external examiners together.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What is checked</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practical examination</td>
+<td>An unseen ZipEats dataset: apply the techniques and report the score</td>
+</tr>
+<tr>
+<td>Journal</td>
+<td>Completed experiment tables for every practical</td>
+</tr>
+<tr>
+<td>Viva</td>
+<td>Questions on your own work and your personal dataset</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="cs"><h3>Use of AI tools</h3><p>You may use AI assistants as a tutor: to explain an error message, a pandas function or a concept. You may not submit code you cannot explain. In every viva you will explain lines of your own file and change one of them live.</p>
+</section></div>
+</section>
+
+<section class="view" id="v-notices" hidden>
+  <div class="panel"><h2>Notices</h2><div class="notes"><article class="note"><time>14 Dec 2026</time><p>Welcome to Feature Engineering. Bookmark this page: everything for the theory and the lab is here.</p>
+<p>For the first practical (P00), watch the P00 video, print the front part of the lab manual and the P00 chapter, and bring them with your journal.</p>
+</article><article class="note"><time>14 Dec 2026</time><p>Lab sessions start this week. Find your batch and lab timing on the class timetable.</p>
+</article></div></div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap"><span>Prof. Tushar R. Mahore &middot; Feature Engineering (ML)</span><span>Updated 13 Dec 2026</span></div></footer>
+
+<script>
+(function(){
+  var views=["home","lab","theory","course","notices"];
+  function show(v, target){
+    views.forEach(function(n){ document.getElementById("v-"+n).hidden = (n!==v); });
+    document.querySelectorAll("nav a").forEach(function(a){ a.classList.toggle("on", a.dataset.v===v); a.setAttribute("aria-current", a.dataset.v===v ? "page" : "false"); });
+    if(target){ var el=document.getElementById(target); if(el){ if(el.tagName==="DETAILS") el.open=true; setTimeout(function(){ el.scrollIntoView({block:"start"}); },30); return; } }
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var h=(location.hash||"#home").slice(1);
+    if(views.indexOf(h)>=0) return show(h);
+    if(/^p\d\d$/.test(h)) return show("lab", h);
+    show("home");
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<!--/BODY-->
+</body>
+</html>

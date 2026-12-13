@@ -47,7 +47,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
 nav a:focus-visible,.btn:focus-visible,summary:focus-visible,.node:focus-visible{outline:2px solid var(--now);outline-offset:2px}
 
 main .wrap{padding-block:1.5rem 3rem}
-.view{display:grid;gap:1.25rem}
+.view{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
 .view[hidden]{display:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.25rem}
 .panel>h2,.sec-h{font:700 1.15rem var(--sans);margin-bottom:0.75rem}
@@ -87,11 +87,13 @@ main .wrap{padding-block:1.5rem 3rem}
 .btns{display:flex;flex-wrap:wrap;gap:0.5rem}
 .btn{display:inline-flex;align-items:center;gap:0.45rem;text-decoration:none;font:600 0.86rem var(--sans);padding:0.5rem 0.8rem;border-radius:7px;border:1px solid var(--line2);color:var(--ink);background:var(--raise)}
 .btn:hover{border-color:var(--soft)}
-.btn::before{font:700 0.72rem var(--mono);color:var(--muted)}
-.btn.pdf::before{content:"PDF";color:var(--warm)}
-.btn.video::before{content:"\25B6";color:var(--now);font-size:0.7rem}
+.btn .ic{width:1rem;height:1rem;flex:none}
+.btn.pdf .ic{color:var(--warm)}
+.btn.video .ic{color:var(--now)}
 .btn.lab{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.lab::before{content:"\2197";color:var(--accent-ink)}
+.btn.lab:hover{background:#a3d38f;border-color:#a3d38f}
+.btn.primary{background:var(--now);border-color:var(--now);color:var(--accent-ink)}
+.btn.primary:hover{background:#fcc94a;border-color:#fcc94a}
 .btn.main{border-color:var(--line2);background:var(--bg)}
 .btn.ghost{color:var(--muted);border-style:dashed;background:transparent}
 
@@ -161,12 +163,147 @@ th{font:600 0.75rem var(--mono);letter-spacing:0.05em;text-transform:uppercase;c
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:0.82rem}
 footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem}
 
-/* home steps with arrows */
-.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
-.steps li{position:relative}
-.steps li:not(:last-child)::after{content:"\2192";position:absolute;right:-1.15rem;top:50%;transform:translateY(-50%);font:700 1.1rem var(--mono);color:var(--accent)}
-@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
-@media (max-width:600px){.steps{grid-template-columns:1fr;gap:1.6rem}.steps li:not(:last-child)::after{display:block;content:"\2193";right:auto;left:50%;top:auto;bottom:-1.45rem;transform:translateX(-50%)}}
+/* icons */
+.ic{width:1.15rem;height:1.15rem;flex:none;vertical-align:-0.2em}
+
+/* home: start here */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr);gap:1.5rem;padding:1.6rem;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(142,192,124,0.10),transparent 55%),var(--panel);border-color:var(--line2)}
+.hero-main{display:grid;gap:0.7rem;align-content:start}
+.hero-main h2{font:700 clamp(1.35rem,3.2vw,1.85rem) var(--sans);letter-spacing:-0.01em}
+.hero-main>p{margin:0;color:var(--soft);max-width:60ch}
+.eyebrow.now{color:var(--now)}
+.hero .eyebrow{color:var(--accent)}
+.howto{list-style:none;margin:0.2rem 0 0.4rem;padding:0;display:grid;gap:0.55rem}
+.howto li{display:flex;gap:0.7rem;align-items:baseline;color:var(--soft)}
+.howto li>span{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-grid;place-items:center;font:700 0.78rem var(--mono);color:var(--accent);border:1px solid var(--accent);transform:translateY(0.15rem)}
+.howto a{color:var(--ink);font-weight:600;text-decoration-color:var(--accent);text-underline-offset:3px}
+.hero-side{align-self:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.2rem;display:grid;gap:0.7rem;align-content:start}
+.wkbig{font:700 2.2rem/1 var(--sans);color:var(--ink)} .wkbig b{color:var(--now)} .wkbig span{font-size:1rem;color:var(--muted);font-weight:500}
+.bar{height:0.55rem;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--now))}
+.wkdates{display:flex;align-items:center;gap:0.45rem;color:var(--soft);font-size:0.92rem}
+.wkdates .ic{color:var(--muted)}
+.wknow{border-top:1px solid var(--line);padding-top:0.7rem;display:grid;gap:0.35rem;font-weight:600}
+
+/* home: this week flow with arrows */
+.wk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0.8rem;margin-bottom:1.2rem}
+.wk-head>div{display:grid;gap:0.4rem}
+.wk-head h2{font:700 clamp(1.3rem,3.2vw,1.6rem) var(--sans);display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem}
+.wk-head .btn .ic{order:2}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch}
+.fstep{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:0.35rem;min-width:0;transition:border-color .15s,transform .15s}
+.fstep:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ftop{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem}
+.ficon{width:2.5rem;height:2.5rem;border-radius:10px;display:grid;place-items:center;background:rgba(142,192,124,0.14);color:var(--accent)}
+.ficon .ic{width:1.35rem;height:1.35rem}
+.fnum{font:700 0.72rem var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.fstep h3{font:700 1.1rem var(--sans)}
+.fstep p{margin:0 0 0.5rem;color:var(--soft);font-size:0.93rem;flex:1}
+.farrow{display:grid;place-items:center;padding:0 0.45rem}
+.farrow span{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 5px rgba(142,192,124,0.12)}
+.farrow .ic{width:1.15rem;height:1.15rem;stroke-width:2.6}
+@media (max-width:1000px){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .farrow{padding:0.45rem 0}
+  .farrow .ic{transform:rotate(90deg)}
+}
+
+/* home: tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.8rem}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex;align-items:center;gap:0.9rem;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ticon{flex:none;width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;background:var(--raise);border:1px solid var(--line2);color:var(--accent)}
+.tt{display:grid;gap:0.1rem;min-width:0;flex:1}
+.tt b{font-size:1rem} .tt span{color:var(--muted);font-size:0.86rem}
+.chev{color:var(--muted)} .tile:hover .chev{color:var(--accent)}
+
+/* syllabus */
+.segtabs{display:inline-flex;flex-wrap:wrap;gap:0.3rem;padding:0.3rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;justify-self:start}
+.segtabs button{display:inline-flex;align-items:center;gap:0.5rem;font:600 0.92rem var(--sans);color:var(--muted);background:transparent;border:0;border-radius:9px;padding:0.55rem 1rem;cursor:pointer}
+.segtabs button span{font:600 0.75rem var(--mono);color:inherit;opacity:0.8}
+.segtabs button:hover{color:var(--ink)}
+.segtabs button.on{background:var(--raise);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.segtabs button.on .ic{color:var(--accent)}
+.segtabs button:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+.sylc{display:grid;gap:1.25rem}
+.sylc[hidden]{display:none}
+.syl-head{display:grid;gap:1.1rem;padding:1.5rem;background:radial-gradient(120% 140% at 0% 0%,rgba(142,192,124,0.10),transparent 55%),var(--panel)}
+.syl-title{display:grid;gap:0.3rem} .syl-title .eyebrow{color:var(--accent)}
+.syl-title h2{font:700 clamp(1.35rem,3.2vw,1.8rem) var(--sans)}
+.stats{display:grid;grid-template-columns:minmax(9rem,0.6fr) minmax(12rem,1fr) minmax(16rem,1.6fr);gap:0.8rem}
+.stat{display:flex;gap:0.8rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0.9rem 1rem;min-width:0}
+.stat>.ic{width:1.4rem;height:1.4rem;color:var(--accent);margin-top:0.15rem}
+.stat>div{display:grid;gap:0.25rem;min-width:0;flex:1}
+.stat b{font:700 1.05rem var(--sans)}
+.evbar{display:flex;gap:3px;height:1.5rem;border-radius:6px;overflow:hidden;margin-top:0.15rem}
+.evbar i{display:grid;place-items:center;min-width:2rem} .evbar b{font:700 0.75rem var(--mono);color:var(--accent-ink)}
+.seg0{background:var(--accent)} .seg1{background:var(--link)} .seg2{background:var(--now)} .seg3{background:var(--warm)}
+.evlegend{display:flex;flex-wrap:wrap;gap:0.3rem 0.9rem;font-size:0.82rem;color:var(--soft)}
+.evlegend i{display:inline-block;width:0.65rem;height:0.65rem;border-radius:3px;margin-right:0.35rem}
+.prereq{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 0.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem}
+.chip{font:500 0.84rem var(--sans);color:var(--ink);background:var(--raise);border:1px solid var(--line2);border-radius:99px;padding:0.2rem 0.7rem}
+.chip.tool{font:600 0.75rem var(--mono);color:var(--link);background:transparent;border-color:var(--line2);border-radius:6px;padding:0.12rem 0.45rem}
+.syl-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+.ph3{display:flex;align-items:center;gap:0.55rem;font:700 1.08rem var(--sans);margin-bottom:0.9rem}
+.ph3 .ic{color:var(--accent)}
+.hint{margin:-0.5rem 0 0.7rem;color:var(--muted);font-size:0.9rem}
+.objs{list-style:none;counter-reset:o;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(26rem,1fr));gap:0.75rem 2rem}
+.objs li{counter-increment:o;display:grid;grid-template-columns:1.8rem 1fr;gap:0.7rem;color:var(--soft);line-height:1.5}
+.objs li::before{content:counter(o);width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font:700 0.78rem var(--mono);color:var(--accent);background:var(--bg);border:1px solid var(--line2)}
+.cos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.75rem}
+.cos li{display:flex;flex-direction:column;gap:0.6rem;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:0.9rem}
+.cos li>div{display:flex;flex-direction:column;gap:0.6rem;flex:1}
+.co{align-self:flex-start;font:700 0.8rem var(--mono);color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:0.15rem 0.5rem}
+.cos p{margin:0;color:var(--ink);line-height:1.5;font-size:0.93rem;flex:1}
+.lvl{align-self:flex-start}
+.lvl{display:inline-block;font:600 0.72rem var(--mono);padding:0.12rem 0.5rem;border-radius:99px;border:1px solid currentColor}
+.lvl.l2{color:var(--link)} .lvl.l3{color:var(--accent)} .lvl.l5{color:var(--now)} .lvl.l6{color:var(--warm)}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem}
+.meta{display:inline-flex;align-items:center;gap:0.35rem;font:600 0.78rem var(--mono);color:var(--muted)}
+.meta .ic{width:0.95rem;height:0.95rem}
+.ulist{display:grid}
+.urow{display:grid;grid-template-columns:3.2rem minmax(13rem,0.9fr) minmax(0,1.5fr) minmax(15rem,1fr);gap:1.2rem;align-items:start;padding:1.15rem 0;border-top:1px solid var(--line)}
+.urow:first-child{border-top:0;padding-top:0.3rem}
+.unum{font:700 1.45rem/1 var(--mono);color:var(--accent);width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:10px;background:var(--bg);border:1px solid var(--line2)}
+.utitle{display:grid;gap:0.3rem}
+.utitle h4{margin:0;font:700 1.08rem/1.3 var(--sans)}
+.umeta{display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.2rem}
+.umeta .meta{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0.15rem 0.5rem}
+.umeta .co-m{color:var(--accent)}
+.utopics{margin:0;padding-left:1.1rem;color:var(--soft);font-size:0.94rem;display:grid;gap:0.35rem}
+.utopics li::marker{color:var(--accent)}
+.uside{display:grid;gap:0.6rem}
+.ulab{display:flex;gap:0.6rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--now);border-radius:8px;padding:0.6rem 0.75rem}
+.ulab .ic{color:var(--now);margin-top:0.15rem}
+.ulab p{margin:0;font-size:0.9rem;color:var(--soft)} .ulab b{color:var(--now);margin-right:0.3rem}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem} .tools>.ic{color:var(--muted);width:1rem;height:1rem;margin-right:0.15rem}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));gap:0.7rem}
+.plist li{display:grid;grid-template-columns:auto 1fr;gap:0.8rem;align-items:start;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:0.85rem 1rem}
+.plist p{margin:0 0 0.4rem;color:var(--ink);font-size:0.94rem;line-height:1.5}
+.callout{display:flex;gap:0.6rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--link);border-radius:8px;padding:0.6rem 0.8rem;margin:0 0 0.9rem}
+.callout .ic{color:var(--link);margin-top:0.15rem} .callout p{margin:0;color:var(--soft);font-size:0.92rem}
+@media (max-width:1150px){.cos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .cos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .urow{grid-template-columns:3.2rem 1fr}
+  .urow .utopics,.urow .uside{grid-column:2}
+  .stats{grid-template-columns:1fr 1fr} .stat.wide{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr}
+  .plist{grid-template-columns:1fr}
+  .cos{grid-template-columns:1fr}
+  .objs{grid-template-columns:1fr}
+  .urow{grid-template-columns:2.6rem minmax(0,1fr);gap:0.7rem 0.8rem}
+  .urow .utopics,.urow .uside{grid-column:1/-1}
+  .unum{width:2.6rem;height:2.6rem;font-size:1.1rem}
+  .hero,.syl-head{padding:1.1rem}
+}
 
 /* lab guide */
 .gnav{display:flex;flex-wrap:wrap;gap:0.5rem}
@@ -181,8 +318,12 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
 .step{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem}
 .rail{display:flex;flex-direction:column;align-items:center}
 .num{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font:700 1.05rem var(--mono);background:var(--accent);color:var(--accent-ink)}
-.step:not(:last-child) .rail::after{content:"";flex:1;width:2px;background:linear-gradient(var(--accent),var(--line2));margin-top:0.3rem;min-height:1.5rem}
-.step:not(:last-child) .sc::after{content:"\2193";display:block;font:700 1.1rem var(--mono);color:var(--accent);margin:0.6rem 0 0.2rem -2.55rem;width:1rem}
+.step:not(:last-child) .num::after{content:"";position:absolute}
+.rail{position:relative}
+.step:not(:last-child) .rail::before{content:"";position:absolute;top:2.7rem;bottom:2.4rem;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(var(--accent),var(--line2))}
+.rarrow{margin-top:auto;margin-bottom:0.3rem;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--accent);color:var(--accent)}
+.rarrow .ic{width:1rem;height:1rem;stroke-width:2.6}
+.step:not(:last-child) .sc{padding-bottom:1.6rem}
 .sc{min-width:0;padding-bottom:0.4rem}
 .sc h3{font:700 1.12rem var(--sans);display:flex;flex-wrap:wrap;align-items:baseline;gap:0.2rem 0.6rem;padding-top:0.35rem;margin-bottom:0.3rem}
 .stepword{font:700 0.72rem var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
@@ -200,19 +341,11 @@ blockquote strong:first-child{color:var(--now);margin-right:0.2rem}
 .checklist li{display:flex;gap:0.6rem;align-items:center;padding:0.45rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
 .checklist input{width:1.15rem;height:1.15rem;accent-color:var(--accent);flex:none}
 .gbody{color:var(--soft)}
-.syl h2{font:700 1.25rem var(--sans);margin-bottom:0.8rem;color:var(--accent)}
-.syl h3{font:700 1.02rem var(--sans);margin:1.2rem 0 0.4rem}
-.syl p{color:var(--soft)}
-.syl ol{color:var(--soft);padding-left:1.3rem}
-.syl td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
-.syl td:nth-child(3),.syl td:nth-child(4){white-space:nowrap}
 
 @media (max-width:560px){
   .step{grid-template-columns:2rem 1fr;gap:0.7rem}
   .num{width:2rem;height:2rem;font-size:0.9rem}
-  .step:not(:last-child) .sc::after{margin-left:-2.05rem}
   .gpart{padding:1.1rem 1rem}
-  .syl td:first-child{white-space:normal}
   .ph,.prac>summary.ph,.prac.locked .ph{grid-template-columns:auto 1fr auto}
   .pw{display:none}
   .facts{grid-template-columns:1fr}
@@ -242,37 +375,45 @@ blockquote strong:first-child{color:var(--now);margin-right:0.2rem}
 <main><div class="wrap">
 
 <section class="view" id="v-home">
-  <div class="panel wk"><span class="eyebrow" style="display:block;margin-bottom:0.5rem;color:var(--now)">This week</span>
-<div class="wk-head"><span class="eyebrow">Week 1 &middot; 14 Dec to 19 Dec</span>
-<h2><span class="pid big">P00</span> Welcome to ZipEats</h2><p class="lead">Set up the lab environment, meet the ZipEats dataset and the judge, and record the first score.</p></div>
-<ol class="steps">
-<li><span class="sn">1</span><div><b>Watch</b><p>the practical video before the lab.</p><div class="btns"><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener">Watch the video</a></div></div></li>
-<li><span class="sn">2</span><div><b>Print</b><p>the manual pages and read them.</p><div class="btns"><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener">P00 chapter</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Front part</a></div></div></li>
-<li><span class="sn">3</span><div><b>Bring</b><p>the printed pages and your journal.</p></div></li>
-<li><span class="sn">4</span><div><b>Submit</b><p><code>my_features.py</code> on the lab page before you leave, with the session code on the board.</p>
-<div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a></div></div></li>
-</ol></div>
+  <div class="panel hero">
+<div class="hero-main">
+  <span class="eyebrow">Start here</span>
+  <h2>Everything for this course, in one place</h2>
+  <p>Theory notes, lab practicals, the lab guide, the syllabus and notices all live on this page. Bookmark it.</p>
+  <ol class="howto">
+    <li><span>1</span>New to the lab? Read the <a href="#guide">Lab guide</a> once. It shows every step.</li>
+    <li><span>2</span>Every week, do the <a href="#thisweek">four steps for this week</a> below.</li>
+    <li><span>3</span>For theory, open <a href="#theory">Theory</a> for notes, slides and assignments.</li>
+  </ol>
+  <div class="btns"><a class="btn primary" href="#guide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg>Read the lab guide</a><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
+</div>
+<aside class="hero-side">
+  <div class="eyebrow">Semester progress</div>
+  <div class="wkbig">Week <b>1</b> <span>of 13</span></div>
+  <div class="bar" role="img" aria-label="Week 1 of 13"><i style="width:8%"></i></div>
+  <div class="wkdates"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg>14 Dec to 19 Dec</div>
+  <div class="wknow"><span class="eyebrow">This week's practical</span><div><span class="pid">P00</span> Welcome to ZipEats</div></div>
+</aside></div>
+  <div class="panel wk" id="thisweek"><div class="wk-head"><div><span class="eyebrow now">This week &middot; 14 Dec to 19 Dec</span><h2><span class="pid">P00</span> Welcome to ZipEats</h2><p class="lead">Set up the lab environment, meet the ZipEats dataset and the judge, and record the first score.</p></div><a class="btn" href="#p00">Practical details<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></div><ol class="flow"><li class="fstep"><div class="ftop"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg></span><span class="fnum">Step 1</span></div><h3>Watch</h3><p>the practical video at home, before the lab.</p><div class=btns><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>Watch the video</a></div></li><li class="farrow" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></li><li class="fstep"><div class="ftop"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg></span><span class="fnum">Step 2</span></div><h3>Print</h3><p>the manual pages and read them.</p><div class=btns><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>P00 chapter</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Front part</a></div></li><li class="farrow" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></li><li class="fstep"><div class="ftop"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /> <path d="M8 10h8" /> <path d="M8 18h8" /> <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" /> <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg></span><span class="fnum">Step 3</span></div><h3>Bring</h3><p>the printed pages and your journal to the lab.</p></li><li class="farrow" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></li><li class="fstep"><div class="ftop"><span class="ficon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></svg></span><span class="fnum">Step 4</span></div><h3>Submit</h3><p><code>my_features.py</code> on the lab page before you leave, with the session code on the board.</p><div class=btns><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div></li></ol></div>
+  <div>
+    <h2 class="sec-h">Find everything</h2>
+    <div class="tiles"><a class="tile" href="#guide"><span class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg></span><span class="tt"><b>Lab guide</b><span>Week 1 setup and the 8 steps of every lab</span></span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a><a class="tile" href="#practicals"><span class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg></span><span class="tt"><b>Practicals</b><span>Video, manual chapter and aim of each practical</span></span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a><a class="tile" href="#theory"><span class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></span><span class="tt"><b>Theory</b><span>Notes, slides and assignments, unit by unit</span></span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a><a class="tile" href="#syllabus"><span class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg></span><span class="tt"><b>Syllabus</b><span>Units, course outcomes, list of practicals</span></span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a><a class="tile" href="#about"><span class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg></span><span class="tt"><b>About</b><span>The ZipEats lab, schedule and evaluation</span></span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a><a class="tile" href="#notices"><span class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></span><span class="tt"><b>Notices</b><span>Announcements, newest first</span></span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></div>
+  </div>
   <div class="panel">
     <h2>Lab practicals this semester</h2>
     <div class="strip"><a class="node now" href="#p00" data-go="lab" title="Welcome to ZipEats: This week"><span>P00</span></a><a class="node locked" href="#p01" data-go="lab" title="Exploratory Data Analysis: Opens week 2"><span>P01</span></a><a class="node locked" href="#p02" data-go="lab" title="Missing Values and Outliers: Opens week 3"><span>P02</span></a><a class="node locked" href="#p03" data-go="lab" title="Encoding Categorical Data: Opens week 4"><span>P03</span></a><a class="node locked" href="#p04" data-go="lab" title="Scaling and Transforming Features: Opens week 5"><span>P04</span></a><a class="node locked" href="#p05" data-go="lab" title="Building New Features and Interactions: Opens week 6"><span>P05</span></a><a class="node locked" href="#p06" data-go="lab" title="Features from Text: Opens week 7"><span>P06</span></a><a class="node locked" href="#p07" data-go="lab" title="Features from Time: Lags and Rolling Windows: Opens week 8"><span>P07</span></a><a class="node locked" href="#p08" data-go="lab" title="Feature Selection: Filter and Wrapper Methods: Opens week 9"><span>P08</span></a><a class="node locked" href="#p09" data-go="lab" title="Feature Selection: Embedded Methods: Opens week 10"><span>P09</span></a><a class="node locked" href="#p10" data-go="lab" title="Capstone: Will This Customer Leave?: Opens week 11"><span>P10</span></a></div>
     <div class="legend"><span><i class="l-now"></i>This week</span><span><i class="l-open"></i>Open</span><span><i></i>Opens later</span></div>
   </div>
-  <div class="quick">
-    <a class="q" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener"><span class="k">Lab</span><b>ZipEats lab page</b><span>Download your kit, submit my_features.py</span></a>
-    <a class="q" href="#guide" data-v="guide"><span class="k">Lab</span><b>Lab guide, step by step</b><span>Week 1 setup, the 8 steps of every lab, help</span></a>
-    <a class="q" href="#theory" data-v="theory"><span class="k">Theory</span><b>Notes and assignments</b><span>Units 1 to 5</span></a>
-    <a class="q" href="#syllabus" data-v="syllabus"><span class="k">Course</span><b>Syllabus</b><span>Units, outcomes, practicals, evaluation</span></a>
-  </div>
   <div class="panel"><h2>Latest notice</h2><article class="note"><time>14 Dec 2026</time><p>Welcome to Feature Engineering. Bookmark this page: everything for the theory and the lab is here.</p>
 <p>For the first practical (P00), watch the P00 video, print the front part of the lab manual and the P00 chapter, and bring them with your journal.</p>
-</article><p style="margin:0.8rem 0 0"><a href="#notices" data-v="notices">All notices</a></p></div>
+</article><p style="margin:0.8rem 0 0"><a href="#notices">All notices</a></p></div>
 </section>
 
 <section class="view" id="v-guide" hidden>
   <div class="gnav"><a href="#g-part-a-week-1-only-set-up-your-computer-">Week 1 only: set up your computer (do this once)</a><a href="#g-part-b-every-lab-the-8-steps">Every lab: the 8 steps</a><a href="#g-before-you-leave-the-lab">Before you leave the lab</a><a href="#g-rules">Rules</a><a href="#g-something-went-wrong">Something went wrong?</a></div>
-  <section class="gpart steps-part" id="g-part-a-week-1-only-set-up-your-computer-"><div class="gtag">Part A</div><h2 class="gh">Week 1 only: set up your computer (do this once)</h2><ol class="stepper"><li class="step"><div class="rail"><span class="num">1</span></div><div class="sc"><h3><span class="stepword">Step 1</span>Open the lab page</h3><p>On the lab computer, open the web browser and open the ZipEats lab page: <a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a></p>
+  <section class="gpart steps-part" id="g-part-a-week-1-only-set-up-your-computer-"><div class="gtag">Part A</div><h2 class="gh">Week 1 only: set up your computer (do this once)</h2><ol class="stepper"><li class="step"><div class="rail"><span class="num">1</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 1</span>Open the lab page</h3><p>On the lab computer, open the web browser and open the ZipEats lab page: <a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></p>
 <p>You do not need a Google account. The page opens for everyone.</p>
-</div></li><li class="step"><div class="rail"><span class="num">2</span></div><div class="sc"><h3><span class="stepword">Step 2</span>Download your two files</h3><p>On the lab page, click <strong>Download</strong>. Type your roll number. Click <strong>Show my files</strong>.</p>
+</div></li><li class="step"><div class="rail"><span class="num">2</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 2</span>Download your two files</h3><p>On the lab page, click <strong>Download</strong>. Type your roll number. Click <strong>Show my files</strong>.</p>
 <p>Download these two files:</p>
 <ul>
 <li>your own P00 kit, for example <code>P00_kit_23.zip</code> (23 is the roll number)</li>
@@ -281,16 +422,16 @@ blockquote strong:first-child{color:var(--now);margin-right:0.2rem}
 <blockquote>
 <p><strong>→</strong> Both files are in your <strong>Downloads</strong> folder.</p>
 </blockquote>
-</div></li><li class="step"><div class="rail"><span class="num">3</span></div><div class="sc"><h3><span class="stepword">Step 3</span>Make your lab folder</h3><p>Open a terminal (press <strong>Ctrl + Alt + T</strong>). Copy this line, paste it in the terminal and press <strong>Enter</strong>:</p>
+</div></li><li class="step"><div class="rail"><span class="num">3</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 3</span>Make your lab folder</h3><p>Open a terminal (press <strong>Ctrl + Alt + T</strong>). Copy this line, paste it in the terminal and press <strong>Enter</strong>:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code>mkdir -p ~/fe_lab &amp;&amp; cd ~/fe_lab</code></pre></div>
 <p>This makes a folder called <code>fe_lab</code> and moves you into it. All your lab work stays in this folder for the whole semester.</p>
-</div></li><li class="step"><div class="rail"><span class="num">4</span></div><div class="sc"><h3><span class="stepword">Step 4</span>Unzip both files into the folder</h3><p>Type these two lines. In the first line, write <strong>your</strong> roll number instead of 23.</p>
+</div></li><li class="step"><div class="rail"><span class="num">4</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 4</span>Unzip both files into the folder</h3><p>Type these two lines. In the first line, write <strong>your</strong> roll number instead of 23.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code>unzip ~/Downloads/P00_kit_23.zip
 unzip ~/Downloads/zipeats_data.zip</code></pre></div>
 <blockquote>
 <p><strong>→</strong> Type <code>ls</code> and press Enter. You see <code>judge.py</code>, <code>setup.sh</code>, <code>my_features.py</code> and a <code>data</code> folder.</p>
 </blockquote>
-</div></li><li class="step"><div class="rail"><span class="num">5</span></div><div class="sc"><h3><span class="stepword">Step 5</span>Install everything (one time, about 5 minutes)</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>bash setup.sh</code></pre></div>
+</div></li><li class="step"><div class="rail"><span class="num">5</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 5</span>Install everything (one time, about 5 minutes)</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>bash setup.sh</code></pre></div>
 <p>Wait. It downloads and installs the Python libraries for the lab.</p>
 <blockquote>
 <p><strong>→</strong> The terminal shows its prompt again when it has finished. Do not close the terminal before that.</p>
@@ -299,26 +440,26 @@ unzip ~/Downloads/zipeats_data.zip</code></pre></div>
 <blockquote>
 <p><strong>→</strong> JupyterLab opens in the browser. Now go to <strong>Part B, Step 4</strong> and continue from there.</p>
 </blockquote>
-</div></li></ol></section><section class="gpart steps-part" id="g-part-b-every-lab-the-8-steps"><div class="gtag">Part B</div><h2 class="gh">Every lab: the 8 steps</h2><ol class="stepper"><li class="step"><div class="rail"><span class="num">1</span></div><div class="sc"><h3><span class="stepword">Step 1</span>Before the lab: watch, print, read</h3><p>At home or before the lab starts:</p>
+</div></li></ol></section><section class="gpart steps-part" id="g-part-b-every-lab-the-8-steps"><div class="gtag">Part B</div><h2 class="gh">Every lab: the 8 steps</h2><ol class="stepper"><li class="step"><div class="rail"><span class="num">1</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 1</span>Before the lab: watch, print, read</h3><p>At home or before the lab starts:</p>
 <ul>
 <li>watch this week's video (on the <strong>Practicals</strong> tab of this page)</li>
 <li>print this week's manual chapter and read it</li>
 <li>keep the printed chapter and your journal in your bag</li>
 </ul>
-</div></li><li class="step"><div class="rail"><span class="num">2</span></div><div class="sc"><h3><span class="stepword">Step 2</span>Download this week&#x27;s kit</h3><p>On the lab page, click <strong>Download</strong>, type your roll number, click <strong>Show my files</strong> and download this week's kit (for example <code>P01_kit.zip</code>).</p>
+</div></li><li class="step"><div class="rail"><span class="num">2</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 2</span>Download this week&#x27;s kit</h3><p>On the lab page, click <strong>Download</strong>, type your roll number, click <strong>Show my files</strong> and download this week's kit (for example <code>P01_kit.zip</code>).</p>
 <p>Then, in the terminal (write this week's practical instead of P01):</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code>cd ~/fe_lab &amp;&amp; unzip ~/Downloads/P01_kit.zip</code></pre></div>
 <p>When it asks <code>replace judge.py?</code>, type <strong>A</strong> and press <strong>Enter</strong>. (A means "yes to all". It only replaces helper files. Your <code>my_features.py</code> is safe.)</p>
 <blockquote>
 <p><strong>→</strong> Unzip each kit only <strong>once</strong>. Unzipping it again replaces your notebook and your work in it.</p>
 </blockquote>
-</div></li><li class="step"><div class="rail"><span class="num">3</span></div><div class="sc"><h3><span class="stepword">Step 3</span>Start JupyterLab</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>cd ~/fe_lab &amp;&amp; source .venv/bin/activate &amp;&amp; jupyter lab</code></pre></div>
+</div></li><li class="step"><div class="rail"><span class="num">3</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 3</span>Start JupyterLab</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>cd ~/fe_lab &amp;&amp; source .venv/bin/activate &amp;&amp; jupyter lab</code></pre></div>
 <blockquote>
 <p><strong>→</strong> JupyterLab opens in the browser and shows the files of your <code>fe_lab</code> folder on the left.</p>
 </blockquote>
-</div></li><li class="step"><div class="rail"><span class="num">4</span></div><div class="sc"><h3><span class="stepword">Step 4</span>Open the notebook and my_features.py</h3><p>On the left, double-click this week's notebook (for example <code>P01_Exploratory_Data_Analysis.ipynb</code>). If it asks for a kernel, choose <strong>ZipEats (Python 3)</strong>.</p>
+</div></li><li class="step"><div class="rail"><span class="num">4</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 4</span>Open the notebook and my_features.py</h3><p>On the left, double-click this week's notebook (for example <code>P01_Exploratory_Data_Analysis.ipynb</code>). If it asks for a kernel, choose <strong>ZipEats (Python 3)</strong>.</p>
 <p>Then double-click <code>my_features.py</code>. Now you have two tabs: the notebook (where you try ideas) and <code>my_features.py</code> (where you keep your best idea).</p>
-</div></li><li class="step"><div class="rail"><span class="num">5</span></div><div class="sc"><h3><span class="stepword">Step 5</span>Run the notebook from top to bottom</h3><p>Click the first cell. Press <strong>Shift + Enter</strong> to run it and move to the next one. Keep going down.</p>
+</div></li><li class="step"><div class="rail"><span class="num">5</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 5</span>Run the notebook from top to bottom</h3><p>Click the first cell. Press <strong>Shift + Enter</strong> to run it and move to the next one. Keep going down.</p>
 <ul>
 <li>When you reach a <strong>YOUR TURN</strong> cell, write the missing code, then run it.</li>
 <li>Write the experiment table in your journal as you go. Do not leave it for later.</li>
@@ -326,7 +467,7 @@ unzip ~/Downloads/zipeats_data.zip</code></pre></div>
 <blockquote>
 <p><strong>→</strong> Every cell shows its output below it. If a cell shows a red error, read the last line of the error and fix that line.</p>
 </blockquote>
-</div></li><li class="step"><div class="rail"><span class="num">6</span></div><div class="sc"><h3><span class="stepword">Step 6</span>Put your best idea into my_features.py</h3><p>Copy your best function from the notebook into <code>my_features.py</code>. Then:</p>
+</div></li><li class="step"><div class="rail"><span class="num">6</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 6</span>Put your best idea into my_features.py</h3><p>Copy your best function from the notebook into <code>my_features.py</code>. Then:</p>
 <ul>
 <li>name the function <code>make_features</code></li>
 <li>keep the imports at the top (for example <code>import pandas as pd</code>)</li>
@@ -336,7 +477,7 @@ unzip ~/Downloads/zipeats_data.zip</code></pre></div>
 <blockquote>
 <p><strong>→</strong> Why all of this? The judge reads only <code>my_features.py</code>. It cannot see your notebook.</p>
 </blockquote>
-</div></li><li class="step"><div class="rail"><span class="num">7</span></div><div class="sc"><h3><span class="stepword">Step 7</span>Check your score</h3><p>Go back to the notebook and run the <strong>last cell</strong> (the judge). Write the score in your journal.</p>
+</div></li><li class="step"><div class="rail"><span class="num">7</span><span class="rarrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></span></div><div class="sc"><h3><span class="stepword">Step 7</span>Check your score</h3><p>Go back to the notebook and run the <strong>last cell</strong> (the judge). Write the score in your journal.</p>
 <blockquote>
 <p><strong>→</strong> The judge shows your score, the change since last time and your score journey. A red warning (score above 0.93) means a feature is cheating: it uses information you would not have when the order is placed. Remove that feature.</p>
 </blockquote>
@@ -408,263 +549,41 @@ unzip ~/Downloads/zipeats_data.zip</code></pre></div>
 <section class="view" id="v-practicals" hidden>
   <div class="panel labcta"><div><h2 class="sec-h" style="margin-bottom:0.3rem">ZipEats lab page</h2>
     <p>Download your kit on the Download tab. Submit <code>my_features.py</code> on the Submit tab with the session code on the board.</p></div>
-    <div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Lab manual front part</a></div></div>
+    <div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Lab manual front part</a></div></div>
   <h2 class="sec-h" style="margin:0.4rem 0 -0.4rem">Practicals</h2>
   <div class="pracs"><details class="prac now" id="p00" open><summary class="ph"><span class="pid">P00</span><span class="pt">Welcome to ZipEats</span><span class="pw">Week 1</span><span class="pill now">This week</span></summary><div class="pb"><dl class="facts"><dt>Aim</dt><dd>Set up the lab environment, meet the ZipEats dataset and the judge, and record the first score.</dd><dt>You take home</dt><dd>Working setup, first score, your personal dataset.</dd></dl><p>Bring your journal and the printed front part of the manual as well. Expected first score: 0.5477 (everyone starts from the same file).</p>
-<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/VrsJhyxIF7U" title="Practical video" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="btns"><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener">Watch the video</a><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener">Manual chapter (print it)</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Manual front part (print once)</a><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Lab page: kit and submit</a></div></div></details><div class="prac locked" id="p01"><div class="ph"><span class="pid">P01</span><span class="pt">Exploratory Data Analysis</span><span class="pw">Week 2</span><span class="pill locked">Opens week 2</span></div></div><div class="prac locked" id="p02"><div class="ph"><span class="pid">P02</span><span class="pt">Missing Values and Outliers</span><span class="pw">Week 3</span><span class="pill locked">Opens week 3</span></div></div><div class="prac locked" id="p03"><div class="ph"><span class="pid">P03</span><span class="pt">Encoding Categorical Data</span><span class="pw">Week 4</span><span class="pill locked">Opens week 4</span></div></div><div class="prac locked" id="p04"><div class="ph"><span class="pid">P04</span><span class="pt">Scaling and Transforming Features</span><span class="pw">Week 5</span><span class="pill locked">Opens week 5</span></div></div><div class="prac locked" id="p05"><div class="ph"><span class="pid">P05</span><span class="pt">Building New Features and Interactions</span><span class="pw">Week 6</span><span class="pill locked">Opens week 6</span></div></div><div class="prac locked" id="p06"><div class="ph"><span class="pid">P06</span><span class="pt">Features from Text</span><span class="pw">Week 7</span><span class="pill locked">Opens week 7</span></div></div><div class="prac locked" id="p07"><div class="ph"><span class="pid">P07</span><span class="pt">Features from Time: Lags and Rolling Windows</span><span class="pw">Week 8</span><span class="pill locked">Opens week 8</span></div></div><div class="prac locked" id="p08"><div class="ph"><span class="pid">P08</span><span class="pt">Feature Selection: Filter and Wrapper Methods</span><span class="pw">Week 9</span><span class="pill locked">Opens week 9</span></div></div><div class="prac locked" id="p09"><div class="ph"><span class="pid">P09</span><span class="pt">Feature Selection: Embedded Methods</span><span class="pw">Week 10</span><span class="pill locked">Opens week 10</span></div></div><div class="prac locked" id="p10"><div class="ph"><span class="pid">P10</span><span class="pt">Capstone: Will This Customer Leave?</span><span class="pw">Weeks 11 and 12</span><span class="pill locked">Opens week 11</span></div></div></div>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/VrsJhyxIF7U" title="Practical video" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="btns"><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>Watch the video</a><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Manual chapter (print it)</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Manual front part (print once)</a><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Lab page: kit and submit<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div></div></details><div class="prac locked" id="p01"><div class="ph"><span class="pid">P01</span><span class="pt">Exploratory Data Analysis</span><span class="pw">Week 2</span><span class="pill locked">Opens week 2</span></div></div><div class="prac locked" id="p02"><div class="ph"><span class="pid">P02</span><span class="pt">Missing Values and Outliers</span><span class="pw">Week 3</span><span class="pill locked">Opens week 3</span></div></div><div class="prac locked" id="p03"><div class="ph"><span class="pid">P03</span><span class="pt">Encoding Categorical Data</span><span class="pw">Week 4</span><span class="pill locked">Opens week 4</span></div></div><div class="prac locked" id="p04"><div class="ph"><span class="pid">P04</span><span class="pt">Scaling and Transforming Features</span><span class="pw">Week 5</span><span class="pill locked">Opens week 5</span></div></div><div class="prac locked" id="p05"><div class="ph"><span class="pid">P05</span><span class="pt">Building New Features and Interactions</span><span class="pw">Week 6</span><span class="pill locked">Opens week 6</span></div></div><div class="prac locked" id="p06"><div class="ph"><span class="pid">P06</span><span class="pt">Features from Text</span><span class="pw">Week 7</span><span class="pill locked">Opens week 7</span></div></div><div class="prac locked" id="p07"><div class="ph"><span class="pid">P07</span><span class="pt">Features from Time: Lags and Rolling Windows</span><span class="pw">Week 8</span><span class="pill locked">Opens week 8</span></div></div><div class="prac locked" id="p08"><div class="ph"><span class="pid">P08</span><span class="pt">Feature Selection: Filter and Wrapper Methods</span><span class="pw">Week 9</span><span class="pill locked">Opens week 9</span></div></div><div class="prac locked" id="p09"><div class="ph"><span class="pid">P09</span><span class="pt">Feature Selection: Embedded Methods</span><span class="pw">Week 10</span><span class="pill locked">Opens week 10</span></div></div><div class="prac locked" id="p10"><div class="ph"><span class="pid">P10</span><span class="pt">Capstone: Will This Customer Leave?</span><span class="pw">Weeks 11 and 12</span><span class="pill locked">Opens week 11</span></div></div></div>
 </section>
 
 <section class="view" id="v-theory" hidden>
   <h2 class="sec-h" style="margin-bottom:-0.4rem">Theory units</h2>
-  <div class="units"><section class="unit"><div class="un">Unit 1</div><h3>Introduction to Feature Engineering</h3><ul class="topics"><li>Features and the machine learning pipeline</li><li>Mean, median, variance and standard deviation step by step</li><li>The bias-variance tradeoff</li><li>Feature relevance and correlation</li><li>Error metrics (MAE, RMSE, R²)</li><li>Exploratory data analysis with pandas</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_01_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_01_Introduction_Feature_Engineering.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_1.1_Theory.pdf" target="_blank" rel="noopener">Assignment 1.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.2_Numericals_Bias_Variance_Error_Metrics.pdf" target="_blank" rel="noopener">Assignment 1.2 Numericals</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.3_Numericals_EDA_Statistics_Feature_Relevance.pdf" target="_blank" rel="noopener">Assignment 1.3 Numericals</a></div></section><section class="unit"><div class="un">Unit 2</div><h3>Data Preprocessing</h3><ul class="topics"><li>Missing data: MCAR, MAR, MNAR</li><li>Deletion, mean, median, KNN and group-wise imputation</li><li>Outliers: z-score, IQR and Isolation Forest</li><li>Categorical encoding: label, one-hot, frequency and target</li><li>A complete preprocessing pipeline and leakage</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_02_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_02_Classroom_Slides.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_2.1_Theory.pdf" target="_blank" rel="noopener">Assignment 2.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.2_Numericals_Missing_Data.pdf" target="_blank" rel="noopener">Assignment 2.2 Missing data</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.3_Numericals_Outliers.pdf" target="_blank" rel="noopener">Assignment 2.3 Outliers</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.4_Numericals_Categorical_Encoding.pdf" target="_blank" rel="noopener">Assignment 2.4 Encoding</a></div></section><section class="unit"><div class="un">Unit 3</div><h3>Feature Transformation</h3><ul class="topics"><li>Min-max, standard and robust scaling</li><li>Log, square root, Box-Cox and Yeo-Johnson transforms</li><li>Equal-width, equal-frequency and custom binning</li><li>Interaction terms and polynomial features</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_03_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_03_Classroom_Slides.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_3.1_Theory.pdf" target="_blank" rel="noopener">Assignment 3.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.2_Numericals_Scaling.pdf" target="_blank" rel="noopener">Assignment 3.2 Scaling</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.3_Numericals_Transforms_Binning.pdf" target="_blank" rel="noopener">Assignment 3.3 Transforms and binning</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.4_Numericals_Interaction_Polynomial.pdf" target="_blank" rel="noopener">Assignment 3.4 Interactions</a></div></section><section class="unit soon"><div class="un">Unit 4</div><h3>Feature Construction</h3><p class="muted">Material will appear here when the unit starts.</p></section><section class="unit soon"><div class="un">Unit 5</div><h3>Feature Selection</h3><p class="muted">Material will appear here when the unit starts.</p></section></div>
+  <div class="units"><section class="unit"><div class="un">Unit 1</div><h3>Introduction to Feature Engineering</h3><ul class="topics"><li>Features and the machine learning pipeline</li><li>Mean, median, variance and standard deviation step by step</li><li>The bias-variance tradeoff</li><li>Feature relevance and correlation</li><li>Error metrics (MAE, RMSE, R²)</li><li>Exploratory data analysis with pandas</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_01_Notes.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_01_Introduction_Feature_Engineering.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_1.1_Theory.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 1.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.2_Numericals_Bias_Variance_Error_Metrics.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 1.2 Numericals</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.3_Numericals_EDA_Statistics_Feature_Relevance.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 1.3 Numericals</a></div></section><section class="unit"><div class="un">Unit 2</div><h3>Data Preprocessing</h3><ul class="topics"><li>Missing data: MCAR, MAR, MNAR</li><li>Deletion, mean, median, KNN and group-wise imputation</li><li>Outliers: z-score, IQR and Isolation Forest</li><li>Categorical encoding: label, one-hot, frequency and target</li><li>A complete preprocessing pipeline and leakage</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_02_Notes.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_02_Classroom_Slides.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_2.1_Theory.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 2.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.2_Numericals_Missing_Data.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 2.2 Missing data</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.3_Numericals_Outliers.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 2.3 Outliers</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.4_Numericals_Categorical_Encoding.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 2.4 Encoding</a></div></section><section class="unit"><div class="un">Unit 3</div><h3>Feature Transformation</h3><ul class="topics"><li>Min-max, standard and robust scaling</li><li>Log, square root, Box-Cox and Yeo-Johnson transforms</li><li>Equal-width, equal-frequency and custom binning</li><li>Interaction terms and polynomial features</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_03_Notes.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_03_Classroom_Slides.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_3.1_Theory.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 3.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.2_Numericals_Scaling.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 3.2 Scaling</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.3_Numericals_Transforms_Binning.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 3.3 Transforms and binning</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.4_Numericals_Interaction_Polynomial.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>Assignment 3.4 Interactions</a></div></section><section class="unit soon"><div class="un">Unit 4</div><h3>Feature Construction</h3><p class="muted">Material will appear here when the unit starts.</p></section><section class="unit soon"><div class="un">Unit 5</div><h3>Feature Selection</h3><p class="muted">Material will appear here when the unit starts.</p></section></div>
 </section>
 
 <section class="view" id="v-syllabus" hidden>
-  <section class="panel syl"><h2>Theory: Feature Engineering (ML), 25UAIL401</h2><div class="tw"><table>
-<thead>
-<tr>
-<th>Credits</th>
-<th>Teaching</th>
-<th>Evaluation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>3</td>
-<td>3 lectures per week</td>
-<td>TAE 15, MSE 10, ESE 50</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Prerequisites:</strong> MS Office skills, Introduction to Machine Learning, Python Programming.</p>
-<h3 id="course-objectives">Course objectives</h3>
-<ol type="1">
-<li>Grasp the significance of feature engineering in enhancing ML model performance.</li>
-<li>Develop skills to preprocess raw data for feature extraction and transformation.</li>
-<li>Master techniques to handle missing data, outliers and categorical variables.</li>
-<li>Apply dimensionality reduction and feature selection to optimize models.</li>
-<li>Implement end-to-end feature engineering pipelines in real-world projects.</li>
-</ol>
-<h3 id="course-outcomes">Course outcomes</h3>
-<div class="tw"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>CO</th>
-<th>Statement</th>
-<th>Level</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CO1</td>
-<td>Explain how feature engineering impacts model accuracy, efficiency and interpretability</td>
-<td>Understand (L2)</td>
-</tr>
-<tr>
-<td>CO2</td>
-<td>Clean, preprocess, transform raw data, and handle missing data using statistical methods</td>
-<td>Apply (L3)</td>
-</tr>
-<tr>
-<td>CO3</td>
-<td>Engineer features for structured, text, time-series and image data</td>
-<td>Create (L6)</td>
-</tr>
-<tr>
-<td>CO4</td>
-<td>Apply feature selection techniques (filter, wrapper, embedded) to reduce overfitting</td>
-<td>Apply (L3)</td>
-</tr>
-<tr>
-<td>CO5</td>
-<td>Build automated ML pipelines and demonstrate feature engineering impact through projects</td>
-<td>Create (L6)</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="units">Units</h3>
-<div class="tw"><table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr>
-<th>Unit</th>
-<th>Content</th>
-<th>Hours</th>
-<th>CO</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. Introduction to Feature Engineering</td>
-<td>Role of features in ML pipelines vs. model selection. Bias-variance tradeoff and feature relevance. Case studies: impact of features in Kaggle competitions. Lab: Exploratory Data Analysis (EDA) on a dataset (e.g., Titanic, Housing Prices). Key tools: Pandas, Matplotlib.</td>
-<td>9</td>
-<td>CO1</td>
-</tr>
-<tr>
-<td>2. Data Preprocessing</td>
-<td>Handling missing data: deletion, mean/median imputation, KNN imputation. Outlier detection: Z-score, IQR, Isolation Forest. Categorical encoding: one-hot, label, frequency, target encoding. Lab: preprocess a dataset with missing values and outliers. Key tools: Scikit-learn, Missingno.</td>
-<td>9</td>
-<td>CO2</td>
-</tr>
-<tr>
-<td>3. Feature Transformation</td>
-<td>Scaling: Min-Max, Standardization, Robust scaling. Non-linear transforms: Log, Box-Cox, binning. Interaction terms and polynomial features. Lab: transform skewed data and create interaction features. Key tools: Scikit-learn, SciPy.</td>
-<td>9</td>
-<td>CO3</td>
-</tr>
-<tr>
-<td>4. Feature Construction</td>
-<td>Domain-specific features: text (TF-IDF, n-grams), time-series (lag, rolling stats). Automated feature engineering: FeatureTools, PCA, t-SNE. Feature aggregation: customer behavior metrics, geospatial features. Lab: generate features from text/time-series data (e.g., Twitter sentiment). Key tools: FeatureTools, NLTK.</td>
-<td>9</td>
-<td>CO4</td>
-</tr>
-<tr>
-<td>5. Feature Selection</td>
-<td>Filter methods: correlation, mutual information. Wrapper methods: forward/backward selection, recursive feature elimination. Embedded methods: Lasso regularization, tree-based importance. Lab: compare feature selection methods on a high-dimensional dataset. Key tools: Scikit-learn, XGBoost.</td>
-<td>9</td>
-<td>CO5</td>
-</tr>
-</tbody>
-</table></div>
-</section><section class="panel syl"><h2>Lab: Feature Engineering (ML) Lab, 25UAIP401</h2><div class="tw"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>Credits</th>
-<th>Teaching</th>
-<th>Evaluation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>2 hours of practical per week</td>
-<td>External practical examination, 25 marks</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Prerequisites:</strong> Introduction to Machine Learning, Python Programming, Basic MS Office skills.</p>
-<h3 id="course-objectives">Course objectives</h3>
-<ol type="1">
-<li>To gain hands-on experience in exploratory data analysis and data visualization using Python.</li>
-<li>To implement data preprocessing techniques for handling missing values, outliers and transformations.</li>
-<li>To construct and extract meaningful features from various data types, including text and time-series.</li>
-<li>To utilize and evaluate feature selection algorithms to optimize model performance and reduce overfitting.</li>
-<li>To build and execute an end-to-end automated feature engineering pipeline on real-world datasets.</li>
-</ol>
-<h3 id="course-outcomes">Course outcomes</h3>
-<div class="tw"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>CO</th>
-<th>Statement</th>
-<th>Level</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CO1</td>
-<td>Perform Exploratory Data Analysis (EDA) on structured datasets using Python libraries</td>
-<td>Apply (L3)</td>
-</tr>
-<tr>
-<td>CO2</td>
-<td>Implement data cleaning, categorical encoding and mathematical transformations to prepare data</td>
-<td>Apply (L3)</td>
-</tr>
-<tr>
-<td>CO3</td>
-<td>Construct new domain-specific features from text and time-series data</td>
-<td>Create (L6)</td>
-</tr>
-<tr>
-<td>CO4</td>
-<td>Evaluate and compare different feature selection techniques to improve machine learning models</td>
-<td>Evaluate (L5)</td>
-</tr>
-<tr>
-<td>CO5</td>
-<td>Design and execute an automated, end-to-end feature engineering pipeline for a real-world scenario</td>
-<td>Create (L6)</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="list-of-practicals">List of practicals</h3>
-<div class="tw"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th>No.</th>
-<th>Practical</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Perform Exploratory Data Analysis (EDA) on a dataset to identify distributions and correlations. Key tools: Pandas, Matplotlib.</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Preprocess a dataset by handling missing data (deletion, mean/median imputation, KNN imputation) and detecting outliers (Z-score, IQR). Key tools: Scikit-learn, Missingno.</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Perform categorical data encoding (one-hot, label, frequency, target encoding) on a structured dataset.</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Transform skewed data by applying feature scaling (Min-Max, Standardization, Robust scaling) and non-linear transforms (Log, Box-Cox, binning). Key tools: Scikit-learn, SciPy.</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Create interaction terms and polynomial features to enhance predictive power.</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Generate domain-specific features from text data (TF-IDF, n-grams) using NLP tools. Key tools: NLTK, Scikit-learn.</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Construct features from time-series data (lag, rolling stats) to capture temporal patterns. Key tools: Pandas, FeatureTools.</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Implement and compare filter (correlation, mutual information) and wrapper (forward/backward selection) feature selection methods on a high-dimensional dataset.</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Apply embedded feature selection methods (Lasso regularization, tree-based importance) to identify optimal feature subsets. Key tools: Scikit-learn, XGBoost.</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Capstone project: build an end-to-end feature engineering and machine learning pipeline on a real-world dataset (e.g., customer churn prediction) using automated ML tools. Key tools: FeatureTools, MLflow.</td>
-</tr>
-</tbody>
-</table></div>
-<p>In this lab all ten practicals use one dataset, ZipEats, plus a first session (P00) to set up. Practical N above is P0N on the Lab tab (practical 10 is P10).</p>
-</section>
+  <div class="segtabs" role="tablist" aria-label="Course"><button type="button" role="tab" data-syl="theory" aria-selected="true" class=on><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>Theory <span>25UAIL401</span></button><button type="button" role="tab" data-syl="lab" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>Lab <span>25UAIP401</span></button></div><div class="sylc" id="syl-theory">
+<div class="panel syl-head">
+  <div class="syl-title"><span class="eyebrow">Theory course &middot; 25UAIL401</span>
+    <h2>Feature Engineering (ML)</h2></div>
+  <div class="stats">
+    <div class="stat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg><div><span class="eyebrow">Credits</span><b>3</b></div></div>
+    <div class="stat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg><div><span class="eyebrow">Teaching</span><b>3 lectures per week</b></div></div>
+    <div class="stat wide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg><div class="evw"><span class="eyebrow">Evaluation &middot; 75 marks</span>
+      <div class="evbar"><i class="seg0" style="flex:15"><b>15</b></i><i class="seg1" style="flex:10"><b>10</b></i><i class="seg2" style="flex:50"><b>50</b></i></div><div class="evlegend"><span><i class="seg0"></i>TAE 15</span><span><i class="seg1"></i>MSE 10</span><span><i class="seg2"></i>ESE 50</span></div></div></div>
+  </div>
+  <div class="prereq"><span class="eyebrow">Prerequisites</span><div class="chips"><span class="chip">MS Office skills</span><span class="chip">Introduction to Machine Learning</span><span class="chip">Python Programming</span></div></div>
+</div><section class="panel"><h3 class="ph3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg>Course objectives</h3><ol class="objs"><li>Grasp the significance of feature engineering in enhancing ML model performance.</li><li>Develop skills to preprocess raw data for feature extraction and transformation.</li><li>Master techniques to handle missing data, outliers and categorical variables.</li><li>Apply dimensionality reduction and feature selection to optimize models.</li><li>Implement end-to-end feature engineering pipelines in real-world projects.</li></ol></section><section class="panel"><div class="sechead"><h3 class="ph3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>Course outcomes</h3><span class="meta">After this course you will be able to</span></div><ul class="cos"><li><span class="co">CO1</span><div><p>Explain how feature engineering impacts model accuracy, efficiency and interpretability.</p><span class="lvl l2">Understand (L2)</span></div></li><li><span class="co">CO2</span><div><p>Clean, preprocess, transform raw data, and handle missing data using statistical methods.</p><span class="lvl l3">Apply (L3)</span></div></li><li><span class="co">CO3</span><div><p>Engineer features for structured, text, time-series and image data.</p><span class="lvl l6">Create (L6)</span></div></li><li><span class="co">CO4</span><div><p>Apply feature selection techniques (filter, wrapper, embedded) to reduce overfitting.</p><span class="lvl l3">Apply (L3)</span></div></li><li><span class="co">CO5</span><div><p>Build automated ML pipelines and demonstrate feature engineering impact through projects.</p><span class="lvl l6">Create (L6)</span></div></li></ul></section><section class="panel"><div class="sechead"><h3 class="ph3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>Units</h3><span class="meta">5 units &middot; 45 hours</span></div><div class="ulist"><article class="urow"><span class="unum">01</span><div class="utitle"><span class="eyebrow">Unit 1</span><h4>Introduction to Feature Engineering</h4><div class="umeta"><span class="meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>9 hours</span><span class="meta co-m">CO1</span></div></div><ul class="utopics"><li>Role of features in ML pipelines vs. model selection</li><li>Bias-variance tradeoff and feature relevance</li><li>Case studies: impact of features in Kaggle competitions</li></ul><div class="uside"><div class="ulab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg><p><b>Lab</b> Exploratory Data Analysis (EDA) on a dataset (e.g., Titanic, Housing Prices).</p></div><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Pandas</span><span class="chip tool">Matplotlib</span></div></div></article><article class="urow"><span class="unum">02</span><div class="utitle"><span class="eyebrow">Unit 2</span><h4>Data Preprocessing</h4><div class="umeta"><span class="meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>9 hours</span><span class="meta co-m">CO2</span></div></div><ul class="utopics"><li>Handling missing data: deletion, mean/median imputation, KNN imputation</li><li>Outlier detection: Z-score, IQR, Isolation Forest</li><li>Categorical encoding: one-hot, label, frequency, target encoding</li></ul><div class="uside"><div class="ulab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg><p><b>Lab</b> Preprocess a dataset with missing values and outliers.</p></div><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Scikit-learn</span><span class="chip tool">Missingno</span></div></div></article><article class="urow"><span class="unum">03</span><div class="utitle"><span class="eyebrow">Unit 3</span><h4>Feature Transformation</h4><div class="umeta"><span class="meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>9 hours</span><span class="meta co-m">CO3</span></div></div><ul class="utopics"><li>Scaling: Min-Max, Standardization, Robust scaling</li><li>Non-linear transforms: Log, Box-Cox, binning</li><li>Interaction terms and polynomial features</li></ul><div class="uside"><div class="ulab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg><p><b>Lab</b> Transform skewed data and create interaction features.</p></div><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Scikit-learn</span><span class="chip tool">SciPy</span></div></div></article><article class="urow"><span class="unum">04</span><div class="utitle"><span class="eyebrow">Unit 4</span><h4>Feature Construction</h4><div class="umeta"><span class="meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>9 hours</span><span class="meta co-m">CO4</span></div></div><ul class="utopics"><li>Domain-specific features: text (TF-IDF, n-grams), time-series (lag, rolling stats)</li><li>Automated feature engineering: FeatureTools, PCA, t-SNE</li><li>Feature aggregation: customer behavior metrics, geospatial features</li></ul><div class="uside"><div class="ulab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg><p><b>Lab</b> Generate features from text/time-series data (e.g., Twitter sentiment).</p></div><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">FeatureTools</span><span class="chip tool">NLTK</span></div></div></article><article class="urow"><span class="unum">05</span><div class="utitle"><span class="eyebrow">Unit 5</span><h4>Feature Selection</h4><div class="umeta"><span class="meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>9 hours</span><span class="meta co-m">CO5</span></div></div><ul class="utopics"><li>Filter methods: correlation, mutual information</li><li>Wrapper methods: forward/backward selection, recursive feature elimination</li><li>Embedded methods: Lasso regularization, tree-based importance</li></ul><div class="uside"><div class="ulab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg><p><b>Lab</b> Compare feature selection methods on a high-dimensional dataset.</p></div><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Scikit-learn</span><span class="chip tool">XGBoost</span></div></div></article></div></section></div><div class="sylc" id="syl-lab" hidden>
+<div class="panel syl-head">
+  <div class="syl-title"><span class="eyebrow">Lab course &middot; 25UAIP401</span>
+    <h2>Feature Engineering (ML) Lab</h2></div>
+  <div class="stats">
+    <div class="stat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg><div><span class="eyebrow">Credits</span><b>1</b></div></div>
+    <div class="stat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg><div><span class="eyebrow">Teaching</span><b>2 hours of practical per week</b></div></div>
+    <div class="stat wide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg><div class="evw"><span class="eyebrow">Evaluation &middot; 25 marks</span>
+      <div class="evbar"><i class="seg0" style="flex:25"><b>25</b></i></div><div class="evlegend"><span><i class="seg0"></i>External practical examination 25</span></div></div></div>
+  </div>
+  <div class="prereq"><span class="eyebrow">Prerequisites</span><div class="chips"><span class="chip">Introduction to Machine Learning</span><span class="chip">Python Programming</span><span class="chip">Basic MS Office skills</span></div></div>
+</div><section class="panel"><h3 class="ph3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg>Course objectives</h3><ol class="objs"><li>To gain hands-on experience in exploratory data analysis and data visualization using Python.</li><li>To implement data preprocessing techniques for handling missing values, outliers and transformations.</li><li>To construct and extract meaningful features from various data types, including text and time-series.</li><li>To utilize and evaluate feature selection algorithms to optimize model performance and reduce overfitting.</li><li>To build and execute an end-to-end automated feature engineering pipeline on real-world datasets.</li></ol></section><section class="panel"><div class="sechead"><h3 class="ph3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>Course outcomes</h3><span class="meta">After this course you will be able to</span></div><ul class="cos"><li><span class="co">CO1</span><div><p>Perform Exploratory Data Analysis (EDA) on structured datasets using Python libraries.</p><span class="lvl l3">Apply (L3)</span></div></li><li><span class="co">CO2</span><div><p>Implement data cleaning, categorical encoding and mathematical transformations to prepare data.</p><span class="lvl l3">Apply (L3)</span></div></li><li><span class="co">CO3</span><div><p>Construct new domain-specific features from text and time-series data.</p><span class="lvl l6">Create (L6)</span></div></li><li><span class="co">CO4</span><div><p>Evaluate and compare different feature selection techniques to improve machine learning models.</p><span class="lvl l5">Evaluate (L5)</span></div></li><li><span class="co">CO5</span><div><p>Design and execute an automated, end-to-end feature engineering pipeline for a real-world scenario.</p><span class="lvl l6">Create (L6)</span></div></li></ul></section><section class="panel"><div class="sechead"><h3 class="ph3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>List of practicals</h3><span class="meta">10 practicals</span></div><div class="callout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><p>In this lab all ten practicals use one dataset, ZipEats. Practical 1 is P01 on the Practicals tab, practical 10 is P10, and P00 is the first setup session.</p></div><ol class="plist"><li><span class="pid">P01</span><div><p>Perform Exploratory Data Analysis (EDA) on a dataset to identify distributions and correlations.</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Pandas</span><span class="chip tool">Matplotlib</span></div></div></li><li><span class="pid">P02</span><div><p>Preprocess a dataset by handling missing data (deletion, mean/median imputation, KNN imputation) and detecting outliers (Z-score, IQR).</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Scikit-learn</span><span class="chip tool">Missingno</span></div></div></li><li><span class="pid">P03</span><div><p>Perform categorical data encoding (one-hot, label, frequency, target encoding) on a structured dataset.</p></div></li><li><span class="pid">P04</span><div><p>Transform skewed data by applying feature scaling (Min-Max, Standardization, Robust scaling) and non-linear transforms (Log, Box-Cox, binning).</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Scikit-learn</span><span class="chip tool">SciPy</span></div></div></li><li><span class="pid">P05</span><div><p>Create interaction terms and polynomial features to enhance predictive power.</p></div></li><li><span class="pid">P06</span><div><p>Generate domain-specific features from text data (TF-IDF, n-grams) using NLP tools.</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">NLTK</span><span class="chip tool">Scikit-learn</span></div></div></li><li><span class="pid">P07</span><div><p>Construct features from time-series data (lag, rolling stats) to capture temporal patterns.</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Pandas</span><span class="chip tool">FeatureTools</span></div></div></li><li><span class="pid">P08</span><div><p>Implement and compare filter (correlation, mutual information) and wrapper (forward/backward selection) feature selection methods on a high-dimensional dataset.</p></div></li><li><span class="pid">P09</span><div><p>Apply embedded feature selection methods (Lasso regularization, tree-based importance) to identify optimal feature subsets.</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">Scikit-learn</span><span class="chip tool">XGBoost</span></div></div></li><li><span class="pid">P10</span><div><p>Capstone project: build an end-to-end feature engineering and machine learning pipeline on a real-world dataset (e.g., customer churn prediction) using automated ML tools.</p><div class="tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg><span class="chip tool">FeatureTools</span><span class="chip tool">MLflow</span></div></div></li></ol></section></div>
 </section>
 
 <section class="view" id="v-about" hidden>
@@ -785,6 +704,8 @@ unzip ~/Downloads/zipeats_data.zip</code></pre></div>
     if(/^p\d\d$/.test(h)) return show("practicals", h);
     if(/^g-/.test(h)) return show("guide", h);
     if(h==="lab") return show("practicals");
+    var el=document.getElementById(h), v=el && el.closest(".view");
+    if(v) return show(v.id.slice(2), h);
     show("home");
   }
   document.addEventListener("click", function(ev){
@@ -793,6 +714,11 @@ unzip ~/Downloads/zipeats_data.zip</code></pre></div>
     function done(){ b.textContent="Copied"; setTimeout(function(){ b.textContent="Copy"; },1500); }
     try{ navigator.clipboard.writeText(txt).then(done, function(){ sel(b.parentNode.querySelector("pre")); }); }catch(e){ sel(b.parentNode.querySelector("pre")); }
     function sel(el){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Press Ctrl+C"; }
+  });
+  document.addEventListener("click", function(ev){
+    var t=ev.target.closest(".segtabs button"); if(!t) return;
+    document.querySelectorAll(".segtabs button").forEach(function(b){ var on=(b===t); b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
+    document.querySelectorAll(".sylc").forEach(function(c){ c.hidden = (c.id!=="syl-"+t.dataset.syl); });
   });
   window.addEventListener("hashchange", route);
   route();

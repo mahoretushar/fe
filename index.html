@@ -21,7 +21,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
-.wrap{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:78rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--link)}
 code{font:0.88em var(--mono);background:var(--raise);border:1px solid var(--line);border-radius:4px;padding:0.05em 0.35em;color:var(--now);overflow-wrap:anywhere}
 h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
@@ -161,7 +161,58 @@ th{font:600 0.75rem var(--mono);letter-spacing:0.05em;text-transform:uppercase;c
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:0.82rem}
 footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem}
 
+/* home steps with arrows */
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+.steps li{position:relative}
+.steps li:not(:last-child)::after{content:"\2192";position:absolute;right:-1.15rem;top:50%;transform:translateY(-50%);font:700 1.1rem var(--mono);color:var(--accent)}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media (max-width:600px){.steps{grid-template-columns:1fr;gap:1.6rem}.steps li:not(:last-child)::after{display:block;content:"\2193";right:auto;left:50%;top:auto;bottom:-1.45rem;transform:translateX(-50%)}}
+
+/* lab guide */
+.gnav{display:flex;flex-wrap:wrap;gap:0.5rem}
+.gnav a{text-decoration:none;font:600 0.85rem var(--sans);color:var(--ink);border:1px solid var(--line2);border-radius:99px;padding:0.4rem 0.85rem;background:var(--panel)}
+.gnav a:hover{border-color:var(--accent);color:var(--accent)}
+.gpart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.4rem 1.2rem;scroll-margin-top:4rem}
+.gtag{font:700 0.75rem var(--mono);letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);display:inline-block;padding:0.2rem 0.55rem;border-radius:5px;margin-bottom:0.5rem}
+.gh{font:700 clamp(1.25rem,3vw,1.55rem) var(--sans);margin-bottom:0.8rem}
+.gpart p{margin:0.45rem 0;color:var(--soft);max-width:72ch}
+.gpart strong{color:var(--ink)}
+.stepper{list-style:none;margin:0.6rem 0 0;padding:0;display:grid}
+.step{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem}
+.rail{display:flex;flex-direction:column;align-items:center}
+.num{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font:700 1.05rem var(--mono);background:var(--accent);color:var(--accent-ink)}
+.step:not(:last-child) .rail::after{content:"";flex:1;width:2px;background:linear-gradient(var(--accent),var(--line2));margin-top:0.3rem;min-height:1.5rem}
+.step:not(:last-child) .sc::after{content:"\2193";display:block;font:700 1.1rem var(--mono);color:var(--accent);margin:0.6rem 0 0.2rem -2.55rem;width:1rem}
+.sc{min-width:0;padding-bottom:0.4rem}
+.sc h3{font:700 1.12rem var(--sans);display:flex;flex-wrap:wrap;align-items:baseline;gap:0.2rem 0.6rem;padding-top:0.35rem;margin-bottom:0.3rem}
+.stepword{font:700 0.72rem var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+.sc ul,.sc ol,.gbody ol,.gbody ul{margin:0.4rem 0;padding-left:1.3rem;color:var(--soft)}
+.sc li,.gbody li{margin:0.25rem 0}
+blockquote{max-width:46rem;margin:0.7rem 0;padding:0.6rem 0.9rem;background:var(--raise);border:1px solid var(--line2);border-left:3px solid var(--now);border-radius:6px}
+blockquote p{margin:0;color:var(--ink)}
+blockquote strong:first-child{color:var(--now);margin-right:0.2rem}
+.code{position:relative;margin:0.6rem 0;max-width:46rem}
+.code pre{margin:0;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:0.8rem 4.8rem 0.8rem 0.9rem;overflow-x:auto}
+.code pre code{background:none;border:0;padding:0;color:var(--ok);font-size:0.92rem;white-space:pre}
+.copy{position:absolute;top:0.45rem;right:0.45rem;font:600 0.75rem var(--mono);color:var(--ink);background:var(--raise);border:1px solid var(--line2);border-radius:5px;padding:0.3rem 0.6rem;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.checklist ul{list-style:none;padding-left:0}
+.checklist li{display:flex;gap:0.6rem;align-items:center;padding:0.45rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.checklist input{width:1.15rem;height:1.15rem;accent-color:var(--accent);flex:none}
+.gbody{color:var(--soft)}
+.syl h2{font:700 1.25rem var(--sans);margin-bottom:0.8rem;color:var(--accent)}
+.syl h3{font:700 1.02rem var(--sans);margin:1.2rem 0 0.4rem}
+.syl p{color:var(--soft)}
+.syl ol{color:var(--soft);padding-left:1.3rem}
+.syl td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.syl td:nth-child(3),.syl td:nth-child(4){white-space:nowrap}
+
 @media (max-width:560px){
+  .step{grid-template-columns:2rem 1fr;gap:0.7rem}
+  .num{width:2rem;height:2rem;font-size:0.9rem}
+  .step:not(:last-child) .sc::after{margin-left:-2.05rem}
+  .gpart{padding:1.1rem 1rem}
+  .syl td:first-child{white-space:normal}
   .ph,.prac>summary.ph,.prac.locked .ph{grid-template-columns:auto 1fr auto}
   .pw{display:none}
   .facts{grid-template-columns:1fr}
@@ -180,9 +231,11 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
 
 <nav aria-label="Sections"><div class="wrap">
   <a href="#home" data-v="home">Home</a>
-  <a href="#lab" data-v="lab">Lab</a>
+  <a href="#guide" data-v="guide">Lab guide</a>
+  <a href="#practicals" data-v="practicals">Practicals</a>
   <a href="#theory" data-v="theory">Theory</a>
-  <a href="#course" data-v="course">Course</a>
+  <a href="#syllabus" data-v="syllabus">Syllabus</a>
+  <a href="#about" data-v="about">About</a>
   <a href="#notices" data-v="notices">Notices</a>
 </div></nav>
 
@@ -206,50 +259,112 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
   </div>
   <div class="quick">
     <a class="q" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener"><span class="k">Lab</span><b>ZipEats lab page</b><span>Download your kit, submit my_features.py</span></a>
-    <a class="q" href="#lab" data-v="lab"><span class="k">Lab</span><b>Lab instructions</b><span>Setup, every-week steps, rules, help</span></a>
+    <a class="q" href="#guide" data-v="guide"><span class="k">Lab</span><b>Lab guide, step by step</b><span>Week 1 setup, the 8 steps of every lab, help</span></a>
     <a class="q" href="#theory" data-v="theory"><span class="k">Theory</span><b>Notes and assignments</b><span>Units 1 to 5</span></a>
-    <a class="q" href="#course" data-v="course"><span class="k">Course</span><b>Outcomes and evaluation</b><span>Schedule, marks, AI rules</span></a>
+    <a class="q" href="#syllabus" data-v="syllabus"><span class="k">Course</span><b>Syllabus</b><span>Units, outcomes, practicals, evaluation</span></a>
   </div>
   <div class="panel"><h2>Latest notice</h2><article class="note"><time>14 Dec 2026</time><p>Welcome to Feature Engineering. Bookmark this page: everything for the theory and the lab is here.</p>
 <p>For the first practical (P00), watch the P00 video, print the front part of the lab manual and the P00 chapter, and bring them with your journal.</p>
 </article><p style="margin:0.8rem 0 0"><a href="#notices" data-v="notices">All notices</a></p></div>
 </section>
 
-<section class="view" id="v-lab" hidden>
-  <div class="panel labcta"><div><h2 class="sec-h" style="margin-bottom:0.3rem">ZipEats lab page</h2>
-    <p>Download your kit on the Download tab. Submit <code>my_features.py</code> on the Submit tab with the session code on the board.</p></div>
-    <div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Lab manual front part</a></div></div>
-  <div class="panel"><h2>Lab instructions</h2><details class="ins" open><summary>Before every practical</summary><div><ol type="1">
-<li>Watch that practical's video (Lab tab).</li>
-<li>Print that practical's manual chapter and read it before you come.</li>
-<li>Bring the printed chapter and your journal to every practical. Print the front part of the manual once, in week 1, and keep it in your file.</li>
+<section class="view" id="v-guide" hidden>
+  <div class="gnav"><a href="#g-part-a-week-1-only-set-up-your-computer-">Week 1 only: set up your computer (do this once)</a><a href="#g-part-b-every-lab-the-8-steps">Every lab: the 8 steps</a><a href="#g-before-you-leave-the-lab">Before you leave the lab</a><a href="#g-rules">Rules</a><a href="#g-something-went-wrong">Something went wrong?</a></div>
+  <section class="gpart steps-part" id="g-part-a-week-1-only-set-up-your-computer-"><div class="gtag">Part A</div><h2 class="gh">Week 1 only: set up your computer (do this once)</h2><ol class="stepper"><li class="step"><div class="rail"><span class="num">1</span></div><div class="sc"><h3><span class="stepword">Step 1</span>Open the lab page</h3><p>On the lab computer, open the web browser and open the ZipEats lab page: <a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a></p>
+<p>You do not need a Google account. The page opens for everyone.</p>
+</div></li><li class="step"><div class="rail"><span class="num">2</span></div><div class="sc"><h3><span class="stepword">Step 2</span>Download your two files</h3><p>On the lab page, click <strong>Download</strong>. Type your roll number. Click <strong>Show my files</strong>.</p>
+<p>Download these two files:</p>
+<ul>
+<li>your own P00 kit, for example <code>P00_kit_23.zip</code> (23 is the roll number)</li>
+<li><code>zipeats_data.zip</code></li>
+</ul>
+<blockquote>
+<p><strong>→</strong> Both files are in your <strong>Downloads</strong> folder.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">3</span></div><div class="sc"><h3><span class="stepword">Step 3</span>Make your lab folder</h3><p>Open a terminal (press <strong>Ctrl + Alt + T</strong>). Copy this line, paste it in the terminal and press <strong>Enter</strong>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>mkdir -p ~/fe_lab &amp;&amp; cd ~/fe_lab</code></pre></div>
+<p>This makes a folder called <code>fe_lab</code> and moves you into it. All your lab work stays in this folder for the whole semester.</p>
+</div></li><li class="step"><div class="rail"><span class="num">4</span></div><div class="sc"><h3><span class="stepword">Step 4</span>Unzip both files into the folder</h3><p>Type these two lines. In the first line, write <strong>your</strong> roll number instead of 23.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>unzip ~/Downloads/P00_kit_23.zip
+unzip ~/Downloads/zipeats_data.zip</code></pre></div>
+<blockquote>
+<p><strong>→</strong> Type <code>ls</code> and press Enter. You see <code>judge.py</code>, <code>setup.sh</code>, <code>my_features.py</code> and a <code>data</code> folder.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">5</span></div><div class="sc"><h3><span class="stepword">Step 5</span>Install everything (one time, about 5 minutes)</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>bash setup.sh</code></pre></div>
+<p>Wait. It downloads and installs the Python libraries for the lab.</p>
+<blockquote>
+<p><strong>→</strong> The terminal shows its prompt again when it has finished. Do not close the terminal before that.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">6</span></div><div class="sc"><h3><span class="stepword">Step 6</span>Start JupyterLab</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>source .venv/bin/activate &amp;&amp; jupyter lab</code></pre></div>
+<blockquote>
+<p><strong>→</strong> JupyterLab opens in the browser. Now go to <strong>Part B, Step 4</strong> and continue from there.</p>
+</blockquote>
+</div></li></ol></section><section class="gpart steps-part" id="g-part-b-every-lab-the-8-steps"><div class="gtag">Part B</div><h2 class="gh">Every lab: the 8 steps</h2><ol class="stepper"><li class="step"><div class="rail"><span class="num">1</span></div><div class="sc"><h3><span class="stepword">Step 1</span>Before the lab: watch, print, read</h3><p>At home or before the lab starts:</p>
+<ul>
+<li>watch this week's video (on the <strong>Practicals</strong> tab of this page)</li>
+<li>print this week's manual chapter and read it</li>
+<li>keep the printed chapter and your journal in your bag</li>
+</ul>
+</div></li><li class="step"><div class="rail"><span class="num">2</span></div><div class="sc"><h3><span class="stepword">Step 2</span>Download this week&#x27;s kit</h3><p>On the lab page, click <strong>Download</strong>, type your roll number, click <strong>Show my files</strong> and download this week's kit (for example <code>P01_kit.zip</code>).</p>
+<p>Then, in the terminal (write this week's practical instead of P01):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>cd ~/fe_lab &amp;&amp; unzip ~/Downloads/P01_kit.zip</code></pre></div>
+<p>When it asks <code>replace judge.py?</code>, type <strong>A</strong> and press <strong>Enter</strong>. (A means "yes to all". It only replaces helper files. Your <code>my_features.py</code> is safe.)</p>
+<blockquote>
+<p><strong>→</strong> Unzip each kit only <strong>once</strong>. Unzipping it again replaces your notebook and your work in it.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">3</span></div><div class="sc"><h3><span class="stepword">Step 3</span>Start JupyterLab</h3><div class="code"><button class="copy" type="button">Copy</button><pre><code>cd ~/fe_lab &amp;&amp; source .venv/bin/activate &amp;&amp; jupyter lab</code></pre></div>
+<blockquote>
+<p><strong>→</strong> JupyterLab opens in the browser and shows the files of your <code>fe_lab</code> folder on the left.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">4</span></div><div class="sc"><h3><span class="stepword">Step 4</span>Open the notebook and my_features.py</h3><p>On the left, double-click this week's notebook (for example <code>P01_Exploratory_Data_Analysis.ipynb</code>). If it asks for a kernel, choose <strong>ZipEats (Python 3)</strong>.</p>
+<p>Then double-click <code>my_features.py</code>. Now you have two tabs: the notebook (where you try ideas) and <code>my_features.py</code> (where you keep your best idea).</p>
+</div></li><li class="step"><div class="rail"><span class="num">5</span></div><div class="sc"><h3><span class="stepword">Step 5</span>Run the notebook from top to bottom</h3><p>Click the first cell. Press <strong>Shift + Enter</strong> to run it and move to the next one. Keep going down.</p>
+<ul>
+<li>When you reach a <strong>YOUR TURN</strong> cell, write the missing code, then run it.</li>
+<li>Write the experiment table in your journal as you go. Do not leave it for later.</li>
+</ul>
+<blockquote>
+<p><strong>→</strong> Every cell shows its output below it. If a cell shows a red error, read the last line of the error and fix that line.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">6</span></div><div class="sc"><h3><span class="stepword">Step 6</span>Put your best idea into my_features.py</h3><p>Copy your best function from the notebook into <code>my_features.py</code>. Then:</p>
+<ul>
+<li>name the function <code>make_features</code></li>
+<li>keep the imports at the top (for example <code>import pandas as pd</code>)</li>
+<li>paste the column lists and any helper functions it uses</li>
+<li>save with <strong>Ctrl + S</strong></li>
+</ul>
+<blockquote>
+<p><strong>→</strong> Why all of this? The judge reads only <code>my_features.py</code>. It cannot see your notebook.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">7</span></div><div class="sc"><h3><span class="stepword">Step 7</span>Check your score</h3><p>Go back to the notebook and run the <strong>last cell</strong> (the judge). Write the score in your journal.</p>
+<blockquote>
+<p><strong>→</strong> The judge shows your score, the change since last time and your score journey. A red warning (score above 0.93) means a feature is cheating: it uses information you would not have when the order is placed. Remove that feature.</p>
+</blockquote>
+</div></li><li class="step"><div class="rail"><span class="num">8</span></div><div class="sc"><h3><span class="stepword">Step 8</span>Submit before you leave</h3><p>On the lab page, click <strong>Submit</strong>. Then:</p>
+<ol type="1">
+<li>type your roll number</li>
+<li>type the session code written on the board</li>
+<li>choose this week's practical</li>
+<li>drop <code>my_features.py</code> in the box</li>
+<li>click <strong>Submit</strong></li>
 </ol>
-</div></details><details class="ins"><summary>First practical only (P00)</summary><div><ol type="1">
-<li>Open the ZipEats lab page, go to the <strong>Download</strong> tab, enter your roll number and press <strong>Show my files</strong>. Download your own P00 kit (it carries your roll number) and <code>zipeats_data.zip</code>.</li>
-<li>Create your lab folder: <code>mkdir -p ~/fe_lab &amp;&amp; cd ~/fe_lab</code></li>
-<li>Unzip both files into this folder.</li>
-<li>Run <code>bash setup.sh</code> once. It takes about 5 minutes. Do not close the terminal while it runs.</li>
-</ol>
-</div></details><details class="ins"><summary>Every practical</summary><div><ol type="1">
-<li>Download that week's kit from the lab page and unzip it into your lab folder: <code>cd ~/fe_lab &amp;&amp; unzip ~/Downloads/PXX_kit.zip</code>. When it asks <code>replace judge.py?</code>, type <strong>A</strong>. Unzip each kit only once.</li>
-<li>Start JupyterLab: <code>cd ~/fe_lab &amp;&amp; source .venv/bin/activate &amp;&amp; jupyter lab</code></li>
-<li>Open the week's notebook. If asked for a kernel, choose <strong>ZipEats (Python 3)</strong>. Open <code>my_features.py</code> in a second tab.</li>
-<li>Run the cells in order from the top. Complete every <strong>YOUR TURN</strong> cell.</li>
-<li>Write the experiment table and the answers to the personal dataset tasks in your journal during the lab, not later.</li>
-<li>Copy your best function into <code>my_features.py</code> and name it <code>make_features</code>. The file must also contain the imports, the column lists and any helper functions it uses, because the judge cannot see the notebook. Save with <strong>Ctrl+S</strong> and run the last cell of the notebook (the judge).</li>
-<li>Submit before you leave: lab page, <strong>Submit</strong> tab, your roll number, the session code written on the board, the practical number. Drop <code>my_features.py</code> in the box, press <strong>Submit</strong> and wait for the green receipt.</li>
-<li>You may submit again during the session; the new file replaces the old one. Submissions close when the session ends.</li>
-<li>The class leaderboard (roll numbers only) is shown at the start of the next practical.</li>
-</ol>
-</div></details><details class="ins"><summary>Rules</summary><div><ol type="1">
+<blockquote>
+<p><strong>→</strong> You are done only when you see the <strong>green receipt</strong>. You can submit again during the lab; the last file counts. After the session ends, submissions are closed.</p>
+</blockquote>
+</div></li></ol></section><section class="gpart checklist" id="g-before-you-leave-the-lab"><h2 class="gh">Before you leave the lab</h2><div class="gbody"><ul class="task-list">
+<li><label><input type="checkbox" />I saw the green receipt on the lab page</label></li>
+<li><label><input type="checkbox" />My experiment table is written in my journal</label></li>
+<li><label><input type="checkbox" />I did not delete <code>my_features.py</code> or <code>score_history.json</code></label></li>
+<li><label><input type="checkbox" />I logged out of the computer</label></li>
+</ul>
+</div></section><section class="gpart plain" id="g-rules"><h2 class="gh">Rules</h2><div class="gbody"><ol type="1">
 <li>Never delete <code>my_features.py</code> or <code>score_history.json</code>. They hold your whole semester's work.</li>
-<li>Work only in your own folder and on your own file. Your personal dataset (<code>my_variant.csv</code>) is different from everyone else's.</li>
-<li>In the viva you will be asked about your own numbers and asked to change one line of <code>my_features.py</code> and explain the new score. A file you cannot explain earns no marks.</li>
-<li>AI tools may be used as a tutor, to explain an error or a function. Do not submit code you cannot explain.</li>
-<li>A score above 0.93 shows a red warning. It almost always means a feature uses information not known when the order is placed. Remove it.</li>
-<li>Log out at the end, keep the lab clean and report any PC or software problem to the lab assistant.</li>
+<li>Do your own work in your own folder. Your personal dataset (<code>my_variant.csv</code>) is made only for your roll number.</li>
+<li>In the viva you explain your own numbers and change one line of <code>my_features.py</code> in front of the examiner. If you cannot explain your file, you get no marks for it.</li>
+<li>You may use AI tools like a tutor: to explain an error or a function. Never submit code you cannot explain.</li>
+<li>Keep the lab clean. Tell the lab assistant about any computer problem.</li>
 </ol>
-</div></details><details class="ins"><summary>If something goes wrong</summary><div><div class="tw"><table>
+</div></section><section class="gpart plain" id="g-something-went-wrong"><h2 class="gh">Something went wrong?</h2><div class="gbody"><div class="tw"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -262,28 +377,38 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
 </thead>
 <tbody>
 <tr>
-<td><code>ModuleNotFoundError: No module named 'judge'</code></td>
-<td>Kernel menu: choose <strong>ZipEats (Python 3)</strong>. Start JupyterLab from <code>~/fe_lab</code></td>
+<td><code>No module named 'judge'</code></td>
+<td>In the notebook menu click <strong>Kernel</strong>, choose <strong>ZipEats (Python 3)</strong>. Always start JupyterLab from the <code>fe_lab</code> folder (Part B, Step 3)</td>
 </tr>
 <tr>
-<td>The judge gives an error on your file</td>
-<td>Check that <code>my_features.py</code> has the imports, the column lists and a function named <code>make_features</code>, then save it again</td>
+<td>The judge shows an error for my file</td>
+<td>Check <code>my_features.py</code>: imports at the top, the column lists, a function named <code>make_features</code>. Save with Ctrl + S and run the judge again</td>
+</tr>
+<tr>
+<td><code>unzip: cannot find</code> the file</td>
+<td>Check the file name in your Downloads folder and type it exactly</td>
 </tr>
 <tr>
 <td>"Roll number N is not on the class list"</td>
-<td>Check your roll number</td>
+<td>Check your roll number and type it again</td>
 </tr>
 <tr>
 <td>"Submissions for this session are closed"</td>
-<td>Tell the teacher at once, before leaving the lab</td>
+<td>Tell the teacher at once, before you leave the lab</td>
 </tr>
 <tr>
 <td>No green receipt after Submit</td>
-<td>Submit again; you are not done until you see the receipt</td>
+<td>Submit again. You are not done until you see it</td>
 </tr>
 </tbody>
 </table></div>
-</div></details></div>
+</div></section>
+</section>
+
+<section class="view" id="v-practicals" hidden>
+  <div class="panel labcta"><div><h2 class="sec-h" style="margin-bottom:0.3rem">ZipEats lab page</h2>
+    <p>Download your kit on the Download tab. Submit <code>my_features.py</code> on the Submit tab with the session code on the board.</p></div>
+    <div class="btns"><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Open the lab page</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Lab manual front part</a></div></div>
   <h2 class="sec-h" style="margin:0.4rem 0 -0.4rem">Practicals</h2>
   <div class="pracs"><details class="prac now" id="p00" open><summary class="ph"><span class="pid">P00</span><span class="pt">Welcome to ZipEats</span><span class="pw">Week 1</span><span class="pill now">This week</span></summary><div class="pb"><dl class="facts"><dt>Aim</dt><dd>Set up the lab environment, meet the ZipEats dataset and the judge, and record the first score.</dd><dt>You take home</dt><dd>Working setup, first score, your personal dataset.</dd></dl><p>Bring your journal and the printed front part of the manual as well. Expected first score: 0.5477 (everyone starts from the same file).</p>
 <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/VrsJhyxIF7U" title="Practical video" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="btns"><a class="btn video" href="https://youtu.be/VrsJhyxIF7U" target="_blank" rel="noopener">Watch the video</a><a class="btn pdf" href="files/P00_Manual_Chapter.pdf" target="_blank" rel="noopener">Manual chapter (print it)</a><a class="btn pdf" href="files/25UAIP401_Lab_Manual_Front_Part.pdf" target="_blank" rel="noopener">Manual front part (print once)</a><a class="btn lab" href="https://script.google.com/macros/s/AKfycbzUyc9UdOUH0HpFvESWyf4-TqpMxSHhe0Hs1-qRqcDGxVdvJkMQyh1Hmrrui0XkQ80h/exec" target="_blank" rel="noopener">Lab page: kit and submit</a></div></div></details><div class="prac locked" id="p01"><div class="ph"><span class="pid">P01</span><span class="pt">Exploratory Data Analysis</span><span class="pw">Week 2</span><span class="pill locked">Opens week 2</span></div></div><div class="prac locked" id="p02"><div class="ph"><span class="pid">P02</span><span class="pt">Missing Values and Outliers</span><span class="pw">Week 3</span><span class="pill locked">Opens week 3</span></div></div><div class="prac locked" id="p03"><div class="ph"><span class="pid">P03</span><span class="pt">Encoding Categorical Data</span><span class="pw">Week 4</span><span class="pill locked">Opens week 4</span></div></div><div class="prac locked" id="p04"><div class="ph"><span class="pid">P04</span><span class="pt">Scaling and Transforming Features</span><span class="pw">Week 5</span><span class="pill locked">Opens week 5</span></div></div><div class="prac locked" id="p05"><div class="ph"><span class="pid">P05</span><span class="pt">Building New Features and Interactions</span><span class="pw">Week 6</span><span class="pill locked">Opens week 6</span></div></div><div class="prac locked" id="p06"><div class="ph"><span class="pid">P06</span><span class="pt">Features from Text</span><span class="pw">Week 7</span><span class="pill locked">Opens week 7</span></div></div><div class="prac locked" id="p07"><div class="ph"><span class="pid">P07</span><span class="pt">Features from Time: Lags and Rolling Windows</span><span class="pw">Week 8</span><span class="pill locked">Opens week 8</span></div></div><div class="prac locked" id="p08"><div class="ph"><span class="pid">P08</span><span class="pt">Feature Selection: Filter and Wrapper Methods</span><span class="pw">Week 9</span><span class="pill locked">Opens week 9</span></div></div><div class="prac locked" id="p09"><div class="ph"><span class="pid">P09</span><span class="pt">Feature Selection: Embedded Methods</span><span class="pw">Week 10</span><span class="pill locked">Opens week 10</span></div></div><div class="prac locked" id="p10"><div class="ph"><span class="pid">P10</span><span class="pt">Capstone: Will This Customer Leave?</span><span class="pw">Weeks 11 and 12</span><span class="pill locked">Opens week 11</span></div></div></div>
@@ -294,43 +419,257 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
   <div class="units"><section class="unit"><div class="un">Unit 1</div><h3>Introduction to Feature Engineering</h3><ul class="topics"><li>Features and the machine learning pipeline</li><li>Mean, median, variance and standard deviation step by step</li><li>The bias-variance tradeoff</li><li>Feature relevance and correlation</li><li>Error metrics (MAE, RMSE, R²)</li><li>Exploratory data analysis with pandas</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_01_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_01_Introduction_Feature_Engineering.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_1.1_Theory.pdf" target="_blank" rel="noopener">Assignment 1.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.2_Numericals_Bias_Variance_Error_Metrics.pdf" target="_blank" rel="noopener">Assignment 1.2 Numericals</a><a class="btn pdf" href="files/25UAIL401_Assignment_1.3_Numericals_EDA_Statistics_Feature_Relevance.pdf" target="_blank" rel="noopener">Assignment 1.3 Numericals</a></div></section><section class="unit"><div class="un">Unit 2</div><h3>Data Preprocessing</h3><ul class="topics"><li>Missing data: MCAR, MAR, MNAR</li><li>Deletion, mean, median, KNN and group-wise imputation</li><li>Outliers: z-score, IQR and Isolation Forest</li><li>Categorical encoding: label, one-hot, frequency and target</li><li>A complete preprocessing pipeline and leakage</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_02_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_02_Classroom_Slides.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_2.1_Theory.pdf" target="_blank" rel="noopener">Assignment 2.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.2_Numericals_Missing_Data.pdf" target="_blank" rel="noopener">Assignment 2.2 Missing data</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.3_Numericals_Outliers.pdf" target="_blank" rel="noopener">Assignment 2.3 Outliers</a><a class="btn pdf" href="files/25UAIL401_Assignment_2.4_Numericals_Categorical_Encoding.pdf" target="_blank" rel="noopener">Assignment 2.4 Encoding</a></div></section><section class="unit"><div class="un">Unit 3</div><h3>Feature Transformation</h3><ul class="topics"><li>Min-max, standard and robust scaling</li><li>Log, square root, Box-Cox and Yeo-Johnson transforms</li><li>Equal-width, equal-frequency and custom binning</li><li>Interaction terms and polynomial features</li></ul><div class="btns"><a class="btn pdf main" href="files/25UAIL401_Unit_03_Notes.pdf" target="_blank" rel="noopener">Notes</a><a class="btn pdf main" href="files/25UAIL401_Unit_03_Classroom_Slides.pdf" target="_blank" rel="noopener">Slides</a></div><div class=sub>Assignments</div><div class=btns><a class="btn pdf" href="files/25UAIL401_Assignment_3.1_Theory.pdf" target="_blank" rel="noopener">Assignment 3.1 Theory</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.2_Numericals_Scaling.pdf" target="_blank" rel="noopener">Assignment 3.2 Scaling</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.3_Numericals_Transforms_Binning.pdf" target="_blank" rel="noopener">Assignment 3.3 Transforms and binning</a><a class="btn pdf" href="files/25UAIL401_Assignment_3.4_Numericals_Interaction_Polynomial.pdf" target="_blank" rel="noopener">Assignment 3.4 Interactions</a></div></section><section class="unit soon"><div class="un">Unit 4</div><h3>Feature Construction</h3><p class="muted">Material will appear here when the unit starts.</p></section><section class="unit soon"><div class="un">Unit 5</div><h3>Feature Selection</h3><p class="muted">Material will appear here when the unit starts.</p></section></div>
 </section>
 
-<section class="view" id="v-course" hidden>
-  <div class="panel" style="display:grid;gap:1.4rem"><section class="cs"><h3>What this course is about</h3><p>Every machine learning model is only as good as the information it is given. Feature engineering is the work of turning raw data into that information: cleaning it, encoding it, transforming it, building new columns from it and choosing the best ones. In the theory course you learn each method and practise the calculations by hand. In the lab you apply the same methods to one realistic dataset all semester.</p>
-</section><section class="cs"><h3>The ZipEats lab</h3><p><strong>ZipEats</strong> is a food-delivery company in Pune (fictional, with synthetic data made for this course). About one order in three arrives late. A fixed prediction model, the <strong>judge</strong>, tries to predict which orders will be late. You never change the judge. You give it better features, and your score (ROC-AUC, from 0.5 for guessing to 1.0 for perfect) shows how much your features helped. Every student also gets a <strong>personal dataset</strong> generated only for their roll number; the viva uses it.</p>
-</section><section class="cs"><h3>Course outcomes</h3><div class="tw"><table>
+<section class="view" id="v-syllabus" hidden>
+  <section class="panel syl"><h2>Theory: Feature Engineering (ML), 25UAIL401</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Credits</th>
+<th>Teaching</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>3 lectures per week</td>
+<td>TAE 15, MSE 10, ESE 50</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prerequisites:</strong> MS Office skills, Introduction to Machine Learning, Python Programming.</p>
+<h3 id="course-objectives">Course objectives</h3>
+<ol type="1">
+<li>Grasp the significance of feature engineering in enhancing ML model performance.</li>
+<li>Develop skills to preprocess raw data for feature extraction and transformation.</li>
+<li>Master techniques to handle missing data, outliers and categorical variables.</li>
+<li>Apply dimensionality reduction and feature selection to optimize models.</li>
+<li>Implement end-to-end feature engineering pipelines in real-world projects.</li>
+</ol>
+<h3 id="course-outcomes">Course outcomes</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>CO</th>
+<th>Statement</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO1</td>
+<td>Explain how feature engineering impacts model accuracy, efficiency and interpretability</td>
+<td>Understand (L2)</td>
+</tr>
+<tr>
+<td>CO2</td>
+<td>Clean, preprocess, transform raw data, and handle missing data using statistical methods</td>
+<td>Apply (L3)</td>
+</tr>
+<tr>
+<td>CO3</td>
+<td>Engineer features for structured, text, time-series and image data</td>
+<td>Create (L6)</td>
+</tr>
+<tr>
+<td>CO4</td>
+<td>Apply feature selection techniques (filter, wrapper, embedded) to reduce overfitting</td>
+<td>Apply (L3)</td>
+</tr>
+<tr>
+<td>CO5</td>
+<td>Build automated ML pipelines and demonstrate feature engineering impact through projects</td>
+<td>Create (L6)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="units">Units</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Content</th>
+<th>Hours</th>
+<th>CO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Introduction to Feature Engineering</td>
+<td>Role of features in ML pipelines vs. model selection. Bias-variance tradeoff and feature relevance. Case studies: impact of features in Kaggle competitions. Lab: Exploratory Data Analysis (EDA) on a dataset (e.g., Titanic, Housing Prices). Key tools: Pandas, Matplotlib.</td>
+<td>9</td>
+<td>CO1</td>
+</tr>
+<tr>
+<td>2. Data Preprocessing</td>
+<td>Handling missing data: deletion, mean/median imputation, KNN imputation. Outlier detection: Z-score, IQR, Isolation Forest. Categorical encoding: one-hot, label, frequency, target encoding. Lab: preprocess a dataset with missing values and outliers. Key tools: Scikit-learn, Missingno.</td>
+<td>9</td>
+<td>CO2</td>
+</tr>
+<tr>
+<td>3. Feature Transformation</td>
+<td>Scaling: Min-Max, Standardization, Robust scaling. Non-linear transforms: Log, Box-Cox, binning. Interaction terms and polynomial features. Lab: transform skewed data and create interaction features. Key tools: Scikit-learn, SciPy.</td>
+<td>9</td>
+<td>CO3</td>
+</tr>
+<tr>
+<td>4. Feature Construction</td>
+<td>Domain-specific features: text (TF-IDF, n-grams), time-series (lag, rolling stats). Automated feature engineering: FeatureTools, PCA, t-SNE. Feature aggregation: customer behavior metrics, geospatial features. Lab: generate features from text/time-series data (e.g., Twitter sentiment). Key tools: FeatureTools, NLTK.</td>
+<td>9</td>
+<td>CO4</td>
+</tr>
+<tr>
+<td>5. Feature Selection</td>
+<td>Filter methods: correlation, mutual information. Wrapper methods: forward/backward selection, recursive feature elimination. Embedded methods: Lasso regularization, tree-based importance. Lab: compare feature selection methods on a high-dimensional dataset. Key tools: Scikit-learn, XGBoost.</td>
+<td>9</td>
+<td>CO5</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="panel syl"><h2>Lab: Feature Engineering (ML) Lab, 25UAIP401</h2><div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Credits</th>
+<th>Teaching</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2 hours of practical per week</td>
+<td>External practical examination, 25 marks</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prerequisites:</strong> Introduction to Machine Learning, Python Programming, Basic MS Office skills.</p>
+<h3 id="course-objectives">Course objectives</h3>
+<ol type="1">
+<li>To gain hands-on experience in exploratory data analysis and data visualization using Python.</li>
+<li>To implement data preprocessing techniques for handling missing values, outliers and transformations.</li>
+<li>To construct and extract meaningful features from various data types, including text and time-series.</li>
+<li>To utilize and evaluate feature selection algorithms to optimize model performance and reduce overfitting.</li>
+<li>To build and execute an end-to-end automated feature engineering pipeline on real-world datasets.</li>
+</ol>
+<h3 id="course-outcomes">Course outcomes</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>CO</th>
+<th>Statement</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO1</td>
+<td>Perform Exploratory Data Analysis (EDA) on structured datasets using Python libraries</td>
+<td>Apply (L3)</td>
+</tr>
+<tr>
+<td>CO2</td>
+<td>Implement data cleaning, categorical encoding and mathematical transformations to prepare data</td>
+<td>Apply (L3)</td>
+</tr>
+<tr>
+<td>CO3</td>
+<td>Construct new domain-specific features from text and time-series data</td>
+<td>Create (L6)</td>
+</tr>
+<tr>
+<td>CO4</td>
+<td>Evaluate and compare different feature selection techniques to improve machine learning models</td>
+<td>Evaluate (L5)</td>
+</tr>
+<tr>
+<td>CO5</td>
+<td>Design and execute an automated, end-to-end feature engineering pipeline for a real-world scenario</td>
+<td>Create (L6)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="list-of-practicals">List of practicals</h3>
+<div class="tw"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
 </colgroup>
 <thead>
 <tr>
-<th>CO</th>
-<th>After this course you can</th>
+<th>No.</th>
+<th>Practical</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>CO1</td>
-<td>Perform exploratory data analysis on structured datasets using Python libraries</td>
+<td>1</td>
+<td>Perform Exploratory Data Analysis (EDA) on a dataset to identify distributions and correlations. Key tools: Pandas, Matplotlib.</td>
 </tr>
 <tr>
-<td>CO2</td>
-<td>Clean data, encode categories and apply mathematical transformations to prepare data</td>
+<td>2</td>
+<td>Preprocess a dataset by handling missing data (deletion, mean/median imputation, KNN imputation) and detecting outliers (Z-score, IQR). Key tools: Scikit-learn, Missingno.</td>
 </tr>
 <tr>
-<td>CO3</td>
-<td>Construct new features from text and time-series data</td>
+<td>3</td>
+<td>Perform categorical data encoding (one-hot, label, frequency, target encoding) on a structured dataset.</td>
 </tr>
 <tr>
-<td>CO4</td>
-<td>Evaluate and compare feature selection techniques to improve models</td>
+<td>4</td>
+<td>Transform skewed data by applying feature scaling (Min-Max, Standardization, Robust scaling) and non-linear transforms (Log, Box-Cox, binning). Key tools: Scikit-learn, SciPy.</td>
 </tr>
 <tr>
-<td>CO5</td>
-<td>Design and run an automated, end-to-end feature engineering pipeline</td>
+<td>5</td>
+<td>Create interaction terms and polynomial features to enhance predictive power.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Generate domain-specific features from text data (TF-IDF, n-grams) using NLP tools. Key tools: NLTK, Scikit-learn.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Construct features from time-series data (lag, rolling stats) to capture temporal patterns. Key tools: Pandas, FeatureTools.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Implement and compare filter (correlation, mutual information) and wrapper (forward/backward selection) feature selection methods on a high-dimensional dataset.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Apply embedded feature selection methods (Lasso regularization, tree-based importance) to identify optimal feature subsets. Key tools: Scikit-learn, XGBoost.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Capstone project: build an end-to-end feature engineering and machine learning pipeline on a real-world dataset (e.g., customer churn prediction) using automated ML tools. Key tools: FeatureTools, MLflow.</td>
 </tr>
 </tbody>
 </table></div>
+<p>In this lab all ten practicals use one dataset, ZipEats, plus a first session (P00) to set up. Practical N above is P0N on the Lab tab (practical 10 is P10).</p>
+</section>
+</section>
+
+<section class="view" id="v-about" hidden>
+  <div class="panel" style="display:grid;gap:1.4rem"><section class="cs"><h3>What this course is about</h3><p>Every machine learning model is only as good as the information it is given. Feature engineering is the work of turning raw data into that information: cleaning it, encoding it, transforming it, building new columns from it and choosing the best ones. In the theory course you learn each method and practise the calculations by hand. In the lab you apply the same methods to one realistic dataset all semester.</p>
+</section><section class="cs"><h3>The ZipEats lab</h3><p><strong>ZipEats</strong> is a food-delivery company in Pune (fictional, with synthetic data made for this course). About one order in three arrives late. A fixed prediction model, the <strong>judge</strong>, tries to predict which orders will be late. You never change the judge. You give it better features, and your score (ROC-AUC, from 0.5 for guessing to 1.0 for perfect) shows how much your features helped. Every student also gets a <strong>personal dataset</strong> generated only for their roll number; the viva uses it.</p>
 </section><section class="cs"><h3>Lab schedule</h3><div class="tw"><table>
 <thead>
 <tr>
@@ -433,7 +772,7 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
 
 <script>
 (function(){
-  var views=["home","lab","theory","course","notices"];
+  var views=["home","guide","practicals","theory","syllabus","about","notices"];
   function show(v, target){
     views.forEach(function(n){ document.getElementById("v-"+n).hidden = (n!==v); });
     document.querySelectorAll("nav a").forEach(function(a){ a.classList.toggle("on", a.dataset.v===v); a.setAttribute("aria-current", a.dataset.v===v ? "page" : "false"); });
@@ -443,9 +782,18 @@ footer .wrap{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-conte
   function route(){
     var h=(location.hash||"#home").slice(1);
     if(views.indexOf(h)>=0) return show(h);
-    if(/^p\d\d$/.test(h)) return show("lab", h);
+    if(/^p\d\d$/.test(h)) return show("practicals", h);
+    if(/^g-/.test(h)) return show("guide", h);
+    if(h==="lab") return show("practicals");
     show("home");
   }
+  document.addEventListener("click", function(ev){
+    var b=ev.target.closest(".copy"); if(!b) return;
+    var txt=b.parentNode.querySelector("pre").innerText;
+    function done(){ b.textContent="Copied"; setTimeout(function(){ b.textContent="Copy"; },1500); }
+    try{ navigator.clipboard.writeText(txt).then(done, function(){ sel(b.parentNode.querySelector("pre")); }); }catch(e){ sel(b.parentNode.querySelector("pre")); }
+    function sel(el){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Press Ctrl+C"; }
+  });
   window.addEventListener("hashchange", route);
   route();
 })();
